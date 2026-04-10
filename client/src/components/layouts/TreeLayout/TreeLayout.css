@@ -1,0 +1,57 @@
+/* 带有树状导航的页面布局样式 */
+.tree-layout {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #F5F7FA;
+}
+
+.tree-layout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: white;
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.tree-layout-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+.tree-layout-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.tree-layout-main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.tree-layout-sidebar {
+  flex-shrink: 0;
+  background: #F5F7FA;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-layout-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-layout-content-inner {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}

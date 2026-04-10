@@ -1,0 +1,490 @@
+/* 项目概览页样式 - 重构版本 */
+
+.project-overview-page {
+  width: 100%;
+  min-height: auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 页面标题区域 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-in-progress {
+  background: #E8F4FF;
+  color: #2970FF;
+}
+
+.project-code {
+  font-size: 14px;
+  color: #3d5da9;
+}
+
+/* KPI数据卡片 */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #E5E7EB;
+  transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+  border-color: #2970FF;
+  box-shadow: 0 4px 12px rgba(41, 112, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.kpi-label {
+  font-size: 14px;
+  color: #3d5da9;
+  font-weight: 500;
+}
+
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2970FF;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 12px;
+}
+
+.kpi-sub-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-metric {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.sub-metric-label {
+  color: #3d5da9;
+}
+
+.sub-metric-value {
+  color: #1F2937;
+  font-weight: 500;
+}
+
+/* 里程碑进度 */
+.milestone-section {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid #E5E7EB;
+  margin-bottom: 24px;
+}
+
+.milestone-header {
+  margin-bottom: 20px;
+}
+
+.current-stage-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.current-stage-icon {
+  width: 20px;
+  height: 20px;
+  color: #2970FF;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.current-stage-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.current-stage-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.current-stage-date {
+  font-size: 14px;
+  color: #3d5da9;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0 0 24px 0;
+}
+
+.milestone-timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 20px 0;
+}
+
+.milestone-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.milestone-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+  border: 3px solid;
+}
+
+.milestone-completed {
+  background: #10B981;
+  border-color: #10B981;
+  color: #FFFFFF;
+}
+
+.milestone-in_progress {
+  background: #2970FF;
+  border-color: #2970FF;
+  color: #FFFFFF;
+}
+
+.milestone-pending {
+  background: #FFFFFF;
+  border-color: #D1D5DB;
+  color: #D1D5DB;
+}
+
+.milestone-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.milestone-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1F2937;
+  text-align: center;
+}
+
+.milestone-date {
+  font-size: 12px;
+  color: #3d5da9;
+  text-align: center;
+}
+
+.milestone-connector {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  right: -50%;
+  height: 3px;
+  background: #D1D5DB;
+  z-index: 1;
+}
+
+.milestone-connector.completed {
+  background: #10B981;
+}
+
+/* 当前阶段提示 */
+.current-stage-banner {
+  background: #E8F4FF;
+  border: 1px solid #2970FF;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.current-stage-label {
+  font-size: 14px;
+  color: #2970FF;
+  font-weight: 600;
+}
+
+.current-stage-value {
+  font-size: 14px;
+  color: #1F2937;
+  font-weight: 600;
+}
+
+.current-stage-date {
+  font-size: 14px;
+  color: #3d5da9;
+  margin-left: auto;
+}
+
+/* 响应式布局 */
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 数据表格 */
+.data-section {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid #E5E7EB;
+  margin-bottom: 24px;
+}
+
+.two-column-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+.table-header {
+  display: flex;
+  background: #F9FAFB;
+  border-bottom: 2px solid #E5E7EB;
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 1px solid #F3F4F6;
+  transition: background 0.2s;
+}
+
+.table-row:hover {
+  background: #F9FAFB;
+}
+
+.table-cell {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #1F2937;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-header .table-cell {
+  font-weight: 600;
+  color: #374151;
+}
+
+.project-name {
+  color: #2970FF;
+  font-weight: 500;
+}
+
+.project-name.clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.project-name.clickable:hover {
+  color: #1E5FD9;
+  text-decoration: underline;
+}
+
+.resource-level {
+  font-weight: 600;
+  color: #1F2937;
+}
+
+/* 类型标签 */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.type-软件 {
+  background: #E8F4FF;
+  color: #2970FF;
+}
+
+.type-工程 {
+  background: #FFF4E8;
+  color: #FA8C16;
+}
+
+.type-设计 {
+  background: #F3E8FF;
+  color: #9333EA;
+}
+
+/* 状态标签 */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-in-progress {
+  background: #E8F4FF;
+  color: #2970FF;
+}
+
+.status-completed {
+  background: #E8FFF4;
+  color: #10B981;
+}
+
+.status-pending {
+  background: #F3F4F6;
+  color: #3d5da9;
+}
+
+/* 进度条 */
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #F3F4F6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #2970FF;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #3d5da9;
+  min-width: 40px;
+}
+
+/* 负值样式 */
+.negative-value {
+  color: #EF4444;
+  font-weight: 600;
+}
+
+/* 成本结构图表 */
+.cost-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cost-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cost-bar {
+  height: 24px;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.cost-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.cost-name {
+  color: #3d5da9;
+}
+
+.cost-value {
+  color: #1F2937;
+  font-weight: 600;
+}

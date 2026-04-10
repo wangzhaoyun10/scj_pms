@@ -1,0 +1,17 @@
+/* 项目人工预算页面样式 - 复用里程碑页面样式 */
+@import '../ProjectMilestonePage/ProjectMilestonePage.css';
+
+.project-labor-budget-page {
+  width: 100%;
+  padding: 0;
+}
+
+/* 双标题表格样式 */
+.data-table th[rowspan="2"] {
+  vertical-align: middle;
+}
+
+.data-table th[colspan="2"] {
+  text-align: center;
+  background: #F3F4F6;
+}

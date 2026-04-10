@@ -1,0 +1,7 @@
+/* 质量管理页面样式 */
+@import '../TimesheetPage/TimesheetPage.css';
+
+.badge-orange {
+  background: #FED7AA;
+  color: #9A3412;
+}

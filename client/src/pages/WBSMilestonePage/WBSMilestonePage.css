@@ -1,0 +1,104 @@
+/* WBS里程碑管理页面样式 */
+
+.wbs-milestone-page {
+  padding: 24px;
+  background: #F5F7FA;
+  min-height: 100vh;
+}
+
+.wbs-milestone-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.wbs-milestone-page .header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wbs-milestone-page .header-left svg {
+  width: 20px;
+  height: 20px;
+  color: #0066FF;
+}
+
+.wbs-milestone-page .header-left h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+.wbs-milestone-page .header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wbs-milestone-page .subcategory-select {
+  padding: 8px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 200px;
+}
+
+.wbs-milestone-page .subcategory-select:focus {
+  outline: none;
+  border-color: #0066FF;
+}
+
+.wbs-milestone-page .page-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.wbs-milestone-page .loading {
+  text-align: center;
+  padding: 40px;
+  color: #3d5da9;
+}
+
+.wbs-milestone-page .empty-data {
+  text-align: center;
+  padding: 40px;
+  color: #3d5da9;
+}
+
+/* 状态切换按钮 */
+.status-toggle {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.status-toggle.active {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.status-toggle.active:hover {
+  background: #A7F3D0;
+}
+
+.status-toggle.inactive {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.status-toggle.inactive:hover {
+  background: #FECACA;
+}

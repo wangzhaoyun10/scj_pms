@@ -1,0 +1,26 @@
+/* 项目成员页面样式 */
+@import '../ProjectMilestonePage/ProjectMilestonePage.css';
+
+.project-member-page {
+  width: 100%;
+  padding: 0;
+}
+
+/* 来源徽章 */
+.source-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.source-badge.internal {
+  background: #DBEAFE;
+  color: #2563EB;
+}
+
+.source-badge.outsource {
+  background: #FEF3C7;
+  color: #D97706;
+}

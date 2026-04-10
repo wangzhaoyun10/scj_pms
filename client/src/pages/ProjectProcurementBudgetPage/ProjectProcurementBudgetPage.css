@@ -1,0 +1,17 @@
+/* 项目采购预算页面样式 */
+@import '../ProjectMilestonePage/ProjectMilestonePage.css';
+
+.project-procurement-budget-page {
+  width: 100%;
+  padding: 0;
+}
+
+.data-table th[rowspan="2"] {
+  vertical-align: middle;
+}
+
+.data-table th[colspan="4"],
+.data-table th[colspan="3"] {
+  text-align: center;
+  background: #F3F4F6;
+}

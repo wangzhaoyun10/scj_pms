@@ -1,0 +1,17 @@
+/* 策划项目列表页面样式 */
+@import '../TimesheetPage/TimesheetPage.css';
+
+.status-badge.status-active {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.status-badge.status-success {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.status-badge.status-warning {
+  background: #FEF3C7;
+  color: #92400E;
+}

@@ -1,0 +1,22 @@
+/* 项目损益页面样式 */
+@import '../ProjectMilestonePage/ProjectMilestonePage.css';
+
+.project-profit-loss-page {
+  width: 100%;
+  padding: 0;
+}
+
+/* 利润行样式 */
+.profit-row {
+  background: #F9FAFB;
+  font-weight: 600;
+}
+
+/* 差异数值样式 */
+.negative {
+  color: #EF4444;
+}
+
+.positive {
+  color: #10B981;
+}

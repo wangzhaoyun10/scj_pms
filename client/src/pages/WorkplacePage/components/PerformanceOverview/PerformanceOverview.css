@@ -1,0 +1,98 @@
+/**
+ * 业绩概览样式
+ */
+
+.performance-overview {
+  width: 100%;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metric-card {
+  background: #FFFFFF;
+  border: 1px solid #2970FF;
+  border-radius: 8px;
+  padding: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(41, 112, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.metric-card:hover {
+  border-color: #2970FF;
+  box-shadow: 0 6px 16px rgba(41, 112, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.metric-label {
+  font-size: 15px;
+  color: #3d5da9;
+  margin: 0 0 8px 0;
+}
+
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.metric-number {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1F2937;
+  line-height: 1;
+}
+
+.metric-number-warning {
+  color: #EF4444;
+}
+
+.metric-unit {
+  font-size: 15px;
+  color: #3d5da9;
+}
+
+.metric-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.metric-trend.up {
+  color: #10B981;
+}
+
+.metric-trend.down {
+  color: #EF4444;
+}
+
+.metric-note {
+  font-size: 14px;
+  color: #3d5da9;
+  margin: 8px 0 0 0;
+}
+
+/* 响应式布局 */
+@media (max-width: 1200px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

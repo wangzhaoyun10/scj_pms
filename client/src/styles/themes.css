@@ -1,0 +1,322 @@
+/**
+ * 深城交项目运营管理平台 - 主题样式
+ * 科技蓝主题 - 基于飞书秒搭生成的系统
+ */
+
+:root {
+  /* 科技蓝主题配色 */
+  --primary-blue: #1A2B5A;        /* 深蓝色主色 */
+  --tech-blue: #1890FF;           /* 科技蓝色 */
+  --tech-blue-light: #40A9FF;    /* 亮蓝色 */
+  --tech-blue-dark: #0050B3;     /* 深蓝色 */
+  
+  /* 背景色 */
+  --color-bg-primary: #FFFFFF;    /* 主背景白色 */
+  --color-bg-secondary: #F0F5FF;  /* 次要背景浅蓝 */
+  --color-bg-tertiary: #E6F7FF;   /* 三级背景更浅蓝 */
+  --color-bg-elevated: #FFFFFF;   /* 卡片背景 */
+  
+  /* 文字颜色 */
+  --color-text-primary: #1A1A1A;   /* 主要文字深灰 */
+  --color-text-secondary: #262626; /* 次要文字 */
+  --color-text-tertiary: #595959;  /* 辅助文字灰色 */
+  --color-text-disabled: #8C8C8C; /* 禁用文字 */
+  --color-text-tech-blue: #1890FF; /* 科技蓝色文字 */
+  
+  /* 功能颜色 */
+  --status-normal: #52C41A;       /* 正常状态绿色 */
+  --status-warning: #FAAD14;      /* 警告状态橙色 */
+  --status-error: #FF4D4F;        /* 错误状态红色 */
+  --status-info: #1890FF;         /* 信息状态蓝色 */
+  --status-success: #52C41A;      /* 成功状态绿色 */
+  
+  /* 趋势颜色 */
+  --trend-up: #52C41A;            /* 上升趋势绿色 */
+  --trend-down: #FF4D4F;          /* 下降趋势红色 */
+  --trend-neutral: #8C8C8C;       /* 中性趋势灰色 */
+  
+  /* 边框颜色 */
+  --color-border: #D9D9D9;        /* 浅灰边框 */
+  --color-border-hover: #1890FF;  /* 悬停边框蓝色 */
+  --color-border-active: #096DD9; /* 激活边框深蓝 */
+  
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.16);
+  
+  /* 间距系统 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  
+  /* 圆角 */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  
+  /* 字体 */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono',
+    Consolas, 'Courier New', monospace;
+  
+  /* 字号 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+  
+  /* 字重 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* 过渡 */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+  
+  /* z-index */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-notification: 1080;
+  --z-header: 1090;
+}
+
+/* 全局样式 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  overflow-x: hidden;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+/* 链接样式 */
+a {
+  color: var(--color-text-tech-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--tech-blue-light);
+  text-decoration: underline;
+}
+
+/* 按钮基础样式 */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 输入框基础样式 */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-text-tech-blue);
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-hover);
+}
+
+/* 状态标签 */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: white;
+  background-color: var(--status-info);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.tag-normal {
+  background-color: var(--status-normal);
+}
+
+.tag-warning {
+  background-color: var(--status-warning);
+}
+
+.tag-error {
+  background-color: var(--status-error);
+}
+
+.tag-success {
+  background-color: var(--status-success);
+}
+
+.tag-info {
+  background-color: var(--status-info);
+}
+
+/* 趋势指示器 */
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.trend-up {
+  color: var(--trend-up);
+}
+
+.trend-down {
+  color: var(--trend-down);
+}
+
+.trend-neutral {
+  color: var(--trend-neutral);
+}
+
+/* 响应式断点 */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1025px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn var(--transition-base);
+}
+
+.animate-slideInUp {
+  animation: slideInUp var(--transition-base);
+}
+
+.animate-slideInDown {
+  animation: slideInDown var(--transition-base);
+}

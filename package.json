@@ -1,0 +1,47 @@
+{
+  "name": "deep-transport-pms",
+  "version": "1.0.0",
+  "description": "深城交项目运营管理平台 - 基于金蝶云苍穹平台的单体微服务架构",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm run install:client && npm run install:server",
+    "install:client": "cd client && npm install",
+    "install:server": "cd server && npm install",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run start:dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "start": "cd server && npm run start:prod",
+    "lint": "npm run lint:client && npm run lint:server",
+    "lint:client": "cd client && npm run lint",
+    "lint:server": "cd server && npm run lint",
+    "test": "npm run test:client && npm run test:server",
+    "test:client": "cd client && npm run test",
+    "test:server": "cd server && npm run test",
+    "clean": "rm -rf client/dist client/node_modules server/dist server/node_modules node_modules"
+  },
+  "keywords": [
+    "project-management",
+    "kingdee-cloud",
+    "nestjs",
+    "react",
+    "typescript"
+  ],
+  "author": "Deep Transport",
+  "license": "MIT",
+  "devDependencies": {
+    "@lark-apaas/fullstack-presets": "^1.1.13",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

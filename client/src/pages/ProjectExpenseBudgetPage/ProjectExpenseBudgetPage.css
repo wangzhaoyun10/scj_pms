@@ -1,0 +1,16 @@
+/* 项目费用预算页面样式 */
+@import '../ProjectMilestonePage/ProjectMilestonePage.css';
+
+.project-expense-budget-page {
+  width: 100%;
+  padding: 0;
+}
+
+.data-table th[rowspan="2"] {
+  vertical-align: middle;
+}
+
+.data-table th[colspan="2"] {
+  text-align: center;
+  background: #F3F4F6;
+}

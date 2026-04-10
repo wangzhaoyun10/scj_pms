@@ -1,0 +1,74 @@
+/* 复用 base-data.css 中的统一样式 */
+@import '../../styles/base-data.css';
+
+/* 树形结构样式 */
+.department-tree {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  padding: 16px;
+}
+
+.tree-item {
+  margin-bottom: 4px;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.tree-row:hover {
+  background-color: #F3F4F6;
+}
+
+.tree-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.tree-icon {
+  color: #3d5da9;
+  flex-shrink: 0;
+}
+
+.tree-name {
+  font-weight: 500;
+  color: #111827;
+  font-size: 14px;
+}
+
+.tree-code {
+  color: #3d5da9;
+  font-size: 13px;
+  padding: 2px 8px;
+  background-color: #F3F4F6;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.tree-manager {
+  color: #3d5da9;
+  font-size: 13px;
+}
+
+.tree-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tree-row:hover .tree-actions {
+  opacity: 1;
+}
+
+.tree-children {
+  margin-left: 0;
+}

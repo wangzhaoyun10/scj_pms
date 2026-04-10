@@ -1,0 +1,148 @@
+/**
+ * 项目卡片样式
+ */
+
+.project-card {
+  background: #FFFFFF;
+  border: 1px solid #2970FF;
+  border-radius: 8px;
+  padding: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(41, 112, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.project-card:hover {
+  border-color: #2970FF;
+  box-shadow: 0 6px 16px rgba(41, 112, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.project-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-md);
+}
+
+.project-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+  flex: 1;
+  margin-right: 8px;
+}
+
+/* 决策领导视图样式 */
+.project-card.leader-view {
+  padding: 20px;
+}
+
+.project-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item .info-label {
+  font-size: 15px;
+  color: #3d5da9;
+  font-weight: 400;
+}
+
+.info-item .info-value {
+  font-size: 18px;
+  color: #1F2937;
+  font-weight: 600;
+}
+
+.info-item .info-value.highlight {
+  color: #2970FF;
+}
+
+.project-info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+  font-size: 14px;
+}
+
+.info-label {
+  color: var(--color-text-secondary);
+  margin-right: var(--spacing-xs);
+}
+
+.info-value {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+/* 进度条容器 */
+.progress-container {
+  margin-bottom: 16px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-size: 15px;
+  color: #3d5da9;
+}
+
+.progress-percentage {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #F3F4F6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* 进度条颜色 - 进度（蓝色） */
+.progress-fill.progress {
+  background: #2970FF;
+}
+
+/* 进度条颜色 - 收入（绿色） */
+.progress-fill.income {
+  background: #10B981;
+}
+
+/* 进度条颜色 - 成本（橙色） */
+.progress-fill.cost {
+  background: #FA8C16;
+}
+
+.progress-info {
+  font-size: 14px;
+  color: #3d5da9;
+}
+
+/* 骨架屏 */
+.skeleton-card {
+  min-height: 200px;
+}

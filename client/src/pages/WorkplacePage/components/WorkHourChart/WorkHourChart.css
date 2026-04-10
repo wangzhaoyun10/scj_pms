@@ -1,0 +1,56 @@
+/**
+ * 工时图表样式
+ */
+
+.work-hour-chart {
+  width: 100%;
+}
+
+.work-hour-layout {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+}
+
+.hour-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 350px;
+  flex-shrink: 0;
+}
+
+.stat-card.stat-blue {
+  background: #E8F4FF;
+}
+
+.stat-card.stat-orange {
+  background: #FFF4E8;
+}
+
+.stat-card.stat-green {
+  background: #E8FFF4;
+}
+
+.chart-container {
+  flex: 1;
+  min-height: 300px;
+}
+
+/* 响应式布局 */
+@media (max-width: 1024px) {
+  .work-hour-layout {
+    flex-direction: column;
+  }
+
+  .hour-stats {
+    flex-direction: row;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hour-stats {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,7 @@
+/* 复用 base-data.css 中的统一样式 */
+@import '../../styles/base-data.css';
+
+/* 页面特定样式 */
+.contract-page {
+  /* 可以在这里添加页面特定的样式 */
+}

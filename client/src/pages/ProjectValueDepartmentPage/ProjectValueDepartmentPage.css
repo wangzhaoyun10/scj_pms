@@ -1,0 +1,7 @@
+/* 产值参与部门页面样式 - 复用生产立项单样式 */
+@import '../ProductionSetupFormPage/ProductionSetupFormPage.css';
+
+.project-value-department-page {
+  width: 100%;
+  padding: 0;
+}

@@ -1,0 +1,31 @@
+/* 项目风险页面样式 */
+@import '../ProjectMilestonePage/ProjectMilestonePage.css';
+
+.project-risk-page {
+  width: 100%;
+  padding: 0;
+}
+
+/* 影响程度徽章 */
+.impact-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.impact-high {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.impact-medium {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.impact-low {
+  background: #D1FAE5;
+  color: #059669;
+}

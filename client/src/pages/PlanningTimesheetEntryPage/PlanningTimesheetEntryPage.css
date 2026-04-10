@@ -1,0 +1,19 @@
+/* 策划工时录入页面样式 */
+@import '../TimesheetPage/TimesheetPage.css';
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.calendar-title {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+}

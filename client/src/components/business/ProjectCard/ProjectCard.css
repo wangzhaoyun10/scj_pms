@@ -1,0 +1,279 @@
+/**
+ * 项目卡片样式
+ * 基于企业级蓝白配色仪表盘设计
+ */
+
+.project-card {
+  position: relative;
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.project-card:active {
+  transform: translateY(0);
+}
+
+/* 卡片头部 */
+.project-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-md);
+}
+
+.project-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary-blue);
+  margin: 0 0 var(--spacing-xs) 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-code {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+.project-card-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.icon-button:hover {
+  color: var(--color-text-primary-blue);
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-border-hover);
+}
+
+/* 项目信息 */
+.project-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+.info-value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  padding: 4px 12px;
+  background-color: var(--status-normal);
+  color: white;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.status-badge.warning {
+  background-color: var(--status-warning);
+}
+
+.status-badge.success {
+  background-color: var(--status-success);
+}
+
+/* 进度信息 */
+.project-card-progress {
+  margin-bottom: var(--spacing-md);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xs);
+}
+
+.progress-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+.progress-value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.progress-bar {
+  position: relative;
+  height: 6px;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--primary-blue-bg);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base), background-color var(--transition-base);
+}
+
+.progress-fill.success {
+  background-color: var(--status-success);
+}
+
+.progress-fill.warning {
+  background-color: var(--status-warning);
+}
+
+.progress-planned {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background-color: var(--color-border);
+  border-radius: var(--radius-none);
+  transform: translateX(-50%);
+}
+
+/* 财务信息 */
+.project-card-finance {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.finance-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.finance-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.finance-value {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* 时间信息 */
+.project-card-time {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.time-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+.time-item svg {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+/* 标签 */
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.tag {
+  font-size: var(--font-size-xs);
+  padding: 4px 10px;
+  color: var(--color-text-primary-blue);
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.tag:hover {
+  background-color: var(--primary-blue-bg);
+  color: white;
+  border-color: var(--primary-blue-bg);
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .project-card {
+    padding: var(--spacing-sm);
+  }
+
+  .project-name {
+    font-size: var(--font-size-sm);
+  }
+
+  .project-card-finance {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-value {
+    font-size: var(--font-size-base);
+  }
+}

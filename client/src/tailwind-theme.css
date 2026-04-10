@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ===== 简约政务风主题 (默认) ===== */
+:root {
+  /* 简约政务风 - 庄重、清晰、红色金色象征 */
+  
+  /* 主题色：中国红 */
+  --primary: hsl(0 85% 45%);
+  --primary-foreground: hsl(0 0% 100%);
+  
+  /* 背景色：米白/浅灰 */
+  --background: hsl(40 20% 97%);
+  --foreground: hsl(30 20% 15%);
+  
+  /* 卡片背景：纯白 */
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(30 20% 15%);
+  
+  /* 弹出层 */
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(30 20% 15%);
+  
+  /* 次要色：米灰 */
+  --secondary: hsl(40 15% 94%);
+  --secondary-foreground: hsl(30 20% 15%);
+  
+  /* 静默色 */
+  --muted: hsl(40 15% 94%);
+  --muted-foreground: hsl(30 10% 45%);
+  
+  /* 强调色：浅金 */
+  --accent: hsl(45 80% 92%);
+  --accent-foreground: hsl(35 80% 35%);
+  
+  /* 状态色 */
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --success: hsl(145 63% 35%);
+  --success-foreground: hsl(0 0% 100%);
+  --warning: hsl(38 92% 45%);
+  --warning-foreground: hsl(0 0% 100%);
+  --info: hsl(210 80% 45%);
+  --info-foreground: hsl(0 0% 100%);
+  
+  /* 边框色：浅金 */
+  --border: hsl(40 20% 88%);
+  --input: hsl(40 20% 88%);
+  --ring: hsl(0 85% 45%);
+
+  /* 图表颜色 - 国潮配色 */
+  --chart-1: hsl(0 85% 45%); /* 中国红 */
+  --chart-2: hsl(45 90% 45%); /* 金色 */
+  --chart-3: hsl(210 60% 45%); /* 青蓝 */
+  --chart-4: hsl(145 50% 40%); /* 墨绿 */
+  --chart-5: hsl(280 50% 50%); /* 紫绛 */
+
+  /* 顶部导航：深红棕 */
+  --header: hsl(0 50% 25%);
+  --header-foreground: hsl(45 80% 90%);
+  --header-active: hsl(0 50% 35%);
+
+  /* Sidebar */
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(30 20% 15%);
+  --sidebar-primary: hsl(0 85% 45%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(45 80% 92%);
+  --sidebar-accent-foreground: hsl(35 80% 35%);
+  --sidebar-border: hsl(40 20% 88%);
+  --sidebar-ring: hsl(0 85% 45%);
+
+  /* 字体 - 使用系统字体保持严肃性 */
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', monospace;
+
+  /* 圆角 - 更小更庄重 */
+  --radius: 0.25rem;
+
+  /* 阴影 - 更柔和 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+}
+
+/* ===== 科技蓝主题 ===== */
+[data-theme="tech-blue"] {
+  /* 科技蓝 - 深邃、专业、现代 */
+  
+  /* 主题色：深邃蓝 */
+  --primary: hsl(217 91% 60%);
+  --primary-foreground: hsl(0 0% 100%);
+  
+  /* 背景色：深蓝灰 */
+  --background: hsl(222 47% 97%);
+  --foreground: hsl(222 47% 11%);
+  
+  /* 卡片背景：纯白带微蓝 */
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 47% 11%);
+  
+  /* 弹出层 */
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 47% 11%);
+  
+  /* 次要色 */
+  --secondary: hsl(217 100% 97%);
+  --secondary-foreground: hsl(222 47% 11%);
+  
+  /* 静默色 */
+  --muted: hsl(222 47% 96%);
+  --muted-foreground: hsl(222 47% 45%);
+  
+  /* 强调色：浅蓝 */
+  --accent: hsl(217 100% 94%);
+  --accent-foreground: hsl(217 91% 60%);
+  
+  /* 状态色 */
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --success: hsl(160 84% 39%);
+  --success-foreground: hsl(0 0% 100%);
+  --warning: hsl(32 95% 44%);
+  --warning-foreground: hsl(0 0% 100%);
+  --info: hsl(217 91% 60%);
+  --info-foreground: hsl(0 0% 100%);
+  
+  /* 边框色 */
+  --border: hsl(217 60% 88%);
+  --input: hsl(217 60% 88%);
+  --ring: hsl(217 91% 60%);
+
+  /* 图表颜色 */
+  --chart-1: hsl(217 91% 60%);
+  --chart-2: hsl(32 95% 44%);
+  --chart-3: hsl(180 70% 45%);
+  --chart-4: hsl(260 70% 55%);
+  --chart-5: hsl(160 84% 39%);
+
+  /* 顶部导航：深蓝 */
+  --header: hsl(222 66% 28%);
+  --header-foreground: hsl(0 0% 100%);
+  --header-active: hsl(222 66% 38%);
+
+  /* Sidebar */
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(222 47% 11%);
+  --sidebar-primary: hsl(217 91% 60%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(217 100% 94%);
+  --sidebar-accent-foreground: hsl(217 91% 60%);
+  --sidebar-border: hsl(217 60% 88%);
+  --sidebar-ring: hsl(217 91% 60%);
+}
+
+/* ===== 夏日激情主题 ===== */
+[data-theme="summer-passion"] {
+  /* 夏日激情 - 温暖、活力、明亮 */
+  
+  /* 主题色：活力橙 */
+  --primary: hsl(24 95% 53%);
+  --primary-foreground: hsl(0 0% 100%);
+  
+  /* 背景色：温暖米白 */
+  --background: hsl(40 33% 98%);
+  --foreground: hsl(20 14% 10%);
+  
+  /* 卡片背景：纯白 */
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(20 14% 10%);
+  
+  /* 弹出层 */
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(20 14% 10%);
+  
+  /* 次要色 */
+  --secondary: hsl(24 100% 97%);
+  --secondary-foreground: hsl(20 14% 10%);
+  
+  /* 静默色 */
+  --muted: hsl(40 33% 96%);
+  --muted-foreground: hsl(20 14% 45%);
+  
+  /* 强调色：浅橙 */
+  --accent: hsl(24 100% 94%);
+  --accent-foreground: hsl(24 95% 53%);
+  
+  /* 状态色 */
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --success: hsl(145 63% 42%);
+  --success-foreground: hsl(0 0% 100%);
+  --warning: hsl(45 93% 47%);
+  --warning-foreground: hsl(20 14% 10%);
+  --info: hsl(199 89% 48%);
+  --info-foreground: hsl(0 0% 100%);
+  
+  /* 边框色 */
+  --border: hsl(24 40% 88%);
+  --input: hsl(24 40% 88%);
+  --ring: hsl(24 95% 53%);
+
+  /* 图表颜色 */
+  --chart-1: hsl(24 95% 53%);
+  --chart-2: hsl(340 82% 52%);
+  --chart-3: hsl(199 89% 48%);
+  --chart-4: hsl(280 65% 60%);
+  --chart-5: hsl(145 63% 42%);
+
+  /* 顶部导航：深棕橙 */
+  --header: hsl(20 30% 25%);
+  --header-foreground: hsl(0 0% 100%);
+  --header-active: hsl(20 30% 35%);
+
+  /* Sidebar */
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(20 14% 10%);
+  --sidebar-primary: hsl(24 95% 53%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(24 100% 94%);
+  --sidebar-accent-foreground: hsl(24 95% 53%);
+  --sidebar-border: hsl(24 40% 88%);
+  --sidebar-ring: hsl(24 95% 53%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-active: var(--header-active);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+/* 自定义工具类 */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
