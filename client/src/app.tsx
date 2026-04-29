@@ -1,8 +1,6 @@
-import React from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { HomeIcon } from 'lucide-react'
+﻿import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom'
 
-// 布局组件
+// 甯冨眬缁勪欢
 import MainLayout from './components/layouts/MainLayout/MainLayout'
 import DeliveryProjectLayout from './components/layouts/DeliveryProjectLayout/DeliveryProjectLayout'
 import PlanningProjectLayout from './components/layouts/PlanningProjectLayout/PlanningProjectLayout'
@@ -10,30 +8,43 @@ import PlanningProjectLayout from './components/layouts/PlanningProjectLayout/Pl
 // Context
 import { RoleProvider } from './contexts/RoleContext'
 
-// 页面组件
+// 椤甸潰缁勪欢
 import WorkplacePage from './pages/WorkplacePage/WorkplacePage'
 
-// 销售管理
+// 绛栧垝绠＄悊锛氬晢鏈恒€佸鎴蜂笌鍚堝悓鍏ュ彛
 import OpportunityPage from './pages/OpportunityPage/OpportunityPage'
-import CustomerPage from './pages/CustomerPage/CustomerPage'
+import OpportunityFormPage from './pages/OpportunityFormPage/OpportunityFormPage'
+import OpportunityMonthlyReportListPage from './pages/OpportunityMonthlyReportPage/OpportunityMonthlyReportListPage'
+import OpportunityMonthlyReportDetailPage from './pages/OpportunityMonthlyReportPage/OpportunityMonthlyReportDetailPage'
 
-// 策划管理
+// 绛栧垝绠＄悊
 import PlanningProjectListPage from './pages/PlanningProjectListPage/PlanningProjectListPage'
+import PlanningProjectDetailPage from './pages/PlanningProjectDetailPage/PlanningProjectDetailPage'
 import PlanningProjectOverviewPage from './pages/PlanningProjectOverviewPage/PlanningProjectOverviewPage'
-import ProjectPlanningPage from './pages/ProjectPlanningPage/ProjectPlanningPage'
-import ProjectBidPage from './pages/ProjectBidPage/ProjectBidPage'
 import PlanningQualityDocumentPage from './pages/PlanningQualityDocumentPage/PlanningQualityDocumentPage'
 import PlanningTimesheetEntryPage from './pages/PlanningTimesheetEntryPage/PlanningTimesheetEntryPage'
 import PlanningTimesheetApprovalPage from './pages/PlanningTimesheetApprovalPage/PlanningTimesheetApprovalPage'
-import PlanningWorkReportPage from './pages/PlanningWorkReportPage/PlanningWorkReportPage'
+import BiddingProjectPage from './pages/BiddingProjectPage/BiddingProjectPage'
+import ContractManagementPage from './pages/ContractManagementPage/ContractManagementPage'
+import PlanningMilestonePlanPage from './pages/PlanningMilestonePlanPage/PlanningMilestonePlanPage'
+import PlanningProgressTrackingPage from './pages/PlanningProgressTrackingPage/PlanningProgressTrackingPage'
+import PlanningTrackingListPage from './pages/PlanningTrackingListPage/PlanningTrackingListPage'
+import PlanningTrackingDetailPage from './pages/PlanningTrackingDetailPage/PlanningTrackingDetailPage'
+import PlanningTaskPage from './pages/PlanningTaskPage/PlanningTaskPage'
+import PlanningBudgetPage from './pages/PlanningBudgetPage/PlanningBudgetPage'
+import PlanningTransferPage from './pages/PlanningTransferPage/PlanningTransferPage'
+import PlanningOperationLogPage from './pages/PlanningOperationLogPage/PlanningOperationLogPage'
+import PlanningStageProjectListPage from './pages/PlanningStageProjectListPage/PlanningStageProjectListPage'
+import PlanningStageProjectSpacePage from './pages/PlanningStageProjectSpacePage/PlanningStageProjectSpacePage'
+import PlanningStageProjectCreatePage from './pages/PlanningStageProjectCreatePage/PlanningStageProjectCreatePage'
+import PlanningStageSimpleListPage from './pages/PlanningStageSimpleListPage/PlanningStageSimpleListPage'
 
-// 交付管理
+// 浜や粯绠＄悊
 import ProjectListPage from './pages/ProjectListPage/ProjectListPage'
 import ProjectOverviewPage from './pages/ProjectOverviewPage/ProjectOverviewPage'
 import ProjectProductionPage from './pages/ProjectProductionPage/ProjectProductionPage'
-import ProjectFinancePage from './pages/ProjectFinancePage/ProjectFinancePage'
 
-// 生产管理
+// 鐢熶骇绠＄悊
 import ProjectBasicInfoPage from './pages/ProjectBasicInfoPage/ProjectBasicInfoPage'
 import ProjectMilestonePlanPage from './pages/ProjectMilestonePlanPage/ProjectMilestonePlanPage'
 import ProjectLaborBudgetPage from './pages/ProjectLaborBudgetPage/ProjectLaborBudgetPage'
@@ -48,7 +59,7 @@ import ProjectMemberPage from './pages/ProjectMemberPage/ProjectMemberPage'
 import ProjectRiskPage from './pages/ProjectRiskPage/ProjectRiskPage'
 import ProjectRevenuePlanPage from './pages/ProjectRevenuePlanPage/ProjectRevenuePlanPage'
 
-// 项目空间新增页面
+// 椤圭洰绌洪棿鏂板椤甸潰
 import ProductionSetupFormView from './pages/ProductionSetupFormPage/ProductionSetupFormView'
 import StageConfirmationFormPage from './pages/StageConfirmationFormPage/StageConfirmationFormPage'
 import StageConfirmationDetailPage from './pages/StageConfirmationDetailPage/StageConfirmationDetailPage'
@@ -60,13 +71,13 @@ import ProjectValueDepartmentPage from './pages/ProjectValueDepartmentPage/Proje
 import ProjectContractPage from './pages/ProjectContractPage/ProjectContractPage'
 import ProjectChangeRecordPage from './pages/ProjectChangeRecordPage/ProjectChangeRecordPage'
 
-// 项目信息页面
+// 椤圭洰淇℃伅椤甸潰
 import ProjectInfoPage from './pages/ProjectInfoPage/ProjectInfoPage'
 
-// 收款计划页面
+// 鏀舵璁″垝椤甸潰
 import CollectionPlanPage from './pages/CollectionPlanPage/CollectionPlanPage'
 
-// 生产立项向导
+// 鐢熶骇绔嬮」鍚戝
 import ProductionSetupWizard from './pages/ProductionSetupWizard/ProductionSetupWizard'
 
 // 工时与质量管理
@@ -75,13 +86,13 @@ import TimesheetApprovalPage from './pages/TimesheetApprovalPage/TimesheetApprov
 import QualityPage from './pages/QualityPage/QualityPage'
 import QualityDocumentsPage from './pages/QualityDocumentsPage/QualityDocumentsPage'
 
-// 工作报告
+// 宸ヤ綔鎶ュ憡
 import WorkReportWritePage from './pages/WorkReportWritePage/WorkReportWritePage'
 import WorkReportViewPage from './pages/WorkReportViewPage/WorkReportViewPage'
 import ReportsWritePage from './pages/ReportsWritePage/ReportsWritePage'
 import ReportsViewPage from './pages/ReportsViewPage/ReportsViewPage'
 
-// 生产管理独立页面
+// 鐢熶骇绠＄悊鐙珛椤甸潰
 import ProductionBasicInfoPage from './pages/ProductionBasicInfoPage/ProductionBasicInfoPage'
 import ProductionMilestonePlanPage from './pages/ProductionMilestonePlanPage/ProductionMilestonePlanPage'
 import ProductionLaborBudgetPage from './pages/ProductionLaborBudgetPage/ProductionLaborBudgetPage'
@@ -89,18 +100,16 @@ import ProductionProcurementBudgetPage from './pages/ProductionProcurementBudget
 import ProductionExpenseBudgetPage from './pages/ProductionExpenseBudgetPage/ProductionExpenseBudgetPage'
 import ProductionProfitLossPage from './pages/ProductionProfitLossPage/ProductionProfitLossPage'
 
-// 项目规范标准
-import ProjectTypeDefinitionPage from './pages/ProjectTypeDefinitionPage/ProjectTypeDefinitionPage'
+// 椤圭洰瑙勮寖鏍囧噯
 import ProjectStandardsPage from './pages/ProjectStandardsPage/ProjectStandardsPage'
 import ProjectCategoryPage from './pages/ProjectCategoryPage/ProjectCategoryPage'
 import EmployeeLevelPage from './pages/EmployeeLevelPage/EmployeeLevelPage'
-import MilestoneTemplatePage from './pages/MilestoneTemplatePage/MilestoneTemplatePage'
 import WBSMilestonePage from './pages/WBSMilestonePage/WBSMilestonePage'
 import CostItemPage from './pages/CostItemPage/CostItemPage'
 import ProfitRatePage from './pages/ProfitRatePage/ProfitRatePage'
 import ModuleEmptyPage from './pages/ModuleEmptyPage/ModuleEmptyPage'
 
-// 基础设置
+// 鍩虹璁剧疆
 import SettingsUsersPage from './pages/SettingsUsersPage/SettingsUsersPage'
 import SettingsRolesPage from './pages/SettingsRolesPage/SettingsRolesPage'
 import SettingsWorkflowPage from './pages/SettingsWorkflowPage/SettingsWorkflowPage'
@@ -108,9 +117,9 @@ import SettingsDictionaryPage from './pages/SettingsDictionaryPage/SettingsDicti
 import DepartmentPage from './pages/DepartmentPage/DepartmentPage'
 import EmployeePage from './pages/EmployeePage/EmployeePage'
 import MaterialPage from './pages/MaterialPage/MaterialPage'
-import ContractPage from './pages/ContractPage/ContractPage'
+import CustomerPage from './pages/CustomerPage/CustomerPage'
 
-// 图标
+// 鍥炬爣
 import {
   FolderKanbanIcon,
   TagIcon,
@@ -123,71 +132,119 @@ import {
   BriefcaseIcon,
 } from 'lucide-react'
 
-// 404页面
+// 404椤甸潰
 import NotFound from './pages/NotFound/NotFound'
+
+const LegacyOpportunityRedirect = () => {
+  const { id } = useParams()
+  return <Navigate to={`/planning/opportunity/${id}`} replace />
+}
+
+const LegacyContractRedirect = () => {
+  const { id } = useParams()
+  return <Navigate to={`/planning/contracts/${id}`} replace />
+}
 
 function App() {
   return (
     <RoleProvider>
       <Router>
         <Routes>
-          {/* 主布局 */}
+          {/* 涓诲竷灞€ */}
           <Route element={<MainLayout />}>
-            {/* 工作台首页 */}
+            {/* 宸ヤ綔鍙伴椤?*/}
             <Route index element={<WorkplacePage />} />
           
-          {/* 销售管理 */}
-          <Route path="/sales" element={
-            <ModuleEmptyPage
-              moduleName="销售管理"
-              menuItems={[
-                { path: '/sales/opportunity', label: '商机管理', icon: BriefcaseIcon },
-                { path: '/sales/customer', label: '客户管理', icon: UserIcon },
-              ]}
-            />
-          } />
-          <Route path="/sales/opportunity" element={<OpportunityPage />} />
-          <Route path="/sales/customer" element={<CustomerPage />} />
+          {/* 鏃ч攢鍞叆鍙ｉ噸瀹氬悜鍒扮瓥鍒掔鐞?*/}
+          <Route path="/sales" element={<Navigate to="/planning/opportunity" replace />} />
+          <Route path="/sales/opportunity" element={<Navigate to="/planning/opportunity" replace />} />
+          <Route path="/sales/opportunity/create" element={<Navigate to="/planning/opportunity/create" replace />} />
+          <Route path="/sales/opportunity/:id" element={<LegacyOpportunityRedirect />} />
 
-          {/* 策划管理 - 项目列表 */}
+          <Route path="/planning-stage" element={<Navigate to="/planning-stage/projects" replace />} />
+          <Route path="/planning-stage/projects" element={<PlanningStageProjectListPage />} />
+          <Route path="/planning-stage/projects/create" element={<PlanningStageProjectCreatePage />} />
+          <Route path="/planning-stage/projects/:id/*" element={<PlanningStageProjectSpacePage />} />
+          <Route path="/planning-stage/tracking" element={<PlanningStageSimpleListPage type="tracking" />} />
+          <Route path="/planning-stage/reviews" element={<PlanningStageSimpleListPage type="reviews" />} />
+          <Route path="/planning-stage/documents" element={<PlanningStageSimpleListPage type="documents" />} />
+          <Route path="/planning-stage/bidding" element={<PlanningStageSimpleListPage type="bidding" />} />
+
+          {/* 绛栧垝绠＄悊 - 椤圭洰鍒楄〃 */}
           <Route path="/planning" element={
             <ModuleEmptyPage
-              moduleName="策划管理"
+              moduleName="绛栧垝绠＄悊"
               menuItems={[
+                { path: '/planning/opportunity', label: '线索/商机列表', icon: BriefcaseIcon },
                 { path: '/planning/projects', label: '策划项目列表', icon: BriefcaseIcon },
+                { path: '/bidding/projects', label: '投标管理', icon: FileTextIcon },
+                { path: '/planning/contracts/ledger', label: '合同管理', icon: FileTextIcon },
               ]}
             />
           } />
+          <Route path="/planning/opportunity" element={<OpportunityPage />} />
+          <Route path="/planning/opportunity/create" element={<OpportunityFormPage />} />
+          <Route path="/planning/opportunity/monthly-reports" element={<OpportunityMonthlyReportListPage />} />
+          <Route path="/planning/opportunity/monthly-reports/:id" element={<OpportunityMonthlyReportDetailPage />} />
+          <Route path="/planning/opportunity/:id" element={<OpportunityFormPage />} />
           <Route path="/planning/projects" element={<PlanningProjectListPage />} />
+          <Route path="/planning/tracking" element={<Navigate to="/planning/tracking/list" replace />} />
+          <Route path="/planning/tracking/list" element={<PlanningTrackingListPage />} />
+          <Route path="/planning/tracking/:id" element={<PlanningTrackingDetailPage />} />
+          <Route path="/planning/projects/create" element={<PlanningProjectDetailPage />} />
+          <Route path="/bidding" element={<BiddingProjectPage />} />
+          <Route path="/bidding/projects" element={<BiddingProjectPage />} />
+          <Route path="/bidding/planning" element={<BiddingProjectPage />} />
+          <Route path="/bidding/approval" element={<BiddingProjectPage />} />
+          <Route path="/bidding/file-approval" element={<BiddingProjectPage />} />
+          <Route path="/bidding/result" element={<BiddingProjectPage />} />
+          <Route path="/bidding/projects/create" element={<BiddingProjectPage />} />
+          <Route path="/bidding/projects/:id" element={<BiddingProjectPage />} />
+          <Route path="/planning/contracts" element={<ContractManagementPage />} />
+          <Route path="/planning/contracts/ledger" element={<ContractManagementPage />} />
+          <Route path="/planning/contracts/change" element={<ContractManagementPage />} />
+          <Route path="/planning/contracts/billing" element={<ContractManagementPage />} />
+          <Route path="/planning/contracts/payment" element={<ContractManagementPage />} />
+          <Route path="/planning/contracts/revenue" element={<ContractManagementPage />} />
+          <Route path="/planning/contracts/create" element={<ContractManagementPage />} />
+          <Route path="/planning/contracts/:id" element={<ContractManagementPage />} />
+          <Route path="/contracts" element={<Navigate to="/planning/contracts/ledger" replace />} />
+          <Route path="/contracts/ledger" element={<Navigate to="/planning/contracts/ledger" replace />} />
+          <Route path="/contracts/change" element={<Navigate to="/planning/contracts/change" replace />} />
+          <Route path="/contracts/billing" element={<Navigate to="/planning/contracts/billing" replace />} />
+          <Route path="/contracts/payment" element={<Navigate to="/planning/contracts/payment" replace />} />
+          <Route path="/contracts/revenue" element={<Navigate to="/planning/contracts/revenue" replace />} />
+          <Route path="/contracts/create" element={<Navigate to="/planning/contracts/create" replace />} />
+          <Route path="/contracts/:id" element={<LegacyContractRedirect />} />
 
-          {/* 交付管理 - 项目列表 */}
+          {/* 浜や粯绠＄悊 - 椤圭洰鍒楄〃 */}
           <Route path="/delivery" element={
             <ModuleEmptyPage
-              moduleName="交付管理"
+              moduleName="浜や粯绠＄悊"
               menuItems={[
-                { path: '/delivery/projects', label: '交付项目列表', icon: FolderKanbanIcon },
+                { path: '/delivery/projects', label: '浜や粯椤圭洰鍒楄〃', icon: FolderKanbanIcon },
               ]}
             />
           } />
           <Route path="/delivery/projects" element={<ProjectListPage />} />
 
-          {/* 生产立项向导 */}
+          {/* 鐢熶骇绔嬮」鍚戝 */}
           <Route path="/delivery/setup-wizard" element={<ProductionSetupWizard />} />
           
-          {/* 质量管理 */}
+          {/* 璐ㄩ噺绠＄悊 */}
           <Route path="/quality" element={<QualityPage />} />
           <Route path="/quality/documents" element={<QualityDocumentsPage />} />
           
-          {/* 工时管理 */}
+          {/* 宸ユ椂绠＄悊 */}
           <Route path="/timesheet" element={<TimesheetPage />} />
           <Route path="/timesheet/entry" element={<TimesheetPage />} />
           <Route path="/timesheet/approval" element={<TimesheetApprovalPage />} />
           
-          {/* 独立工作报告路由 */}
+          {/* 鐙珛宸ヤ綔鎶ュ憡璺敱 */}
           <Route path="/reports/write" element={<ReportsWritePage />} />
           <Route path="/reports/view" element={<ReportsViewPage />} />
           
-          {/* 生产管理独立路由 */}
+          {/* 鐢熶骇绠＄悊鐙珛璺敱 */}
           <Route path="/production/basic-info" element={<ProductionBasicInfoPage />} />
           <Route path="/production/milestone-plan" element={<ProductionMilestonePlanPage />} />
           <Route path="/production/labor-budget" element={<ProductionLaborBudgetPage />} />
@@ -195,20 +252,19 @@ function App() {
           <Route path="/production/expense-budget" element={<ProductionExpenseBudgetPage />} />
           <Route path="/production/profit-loss" element={<ProductionProfitLossPage />} />
           
-          {/* 项目规范标准 */}
+          {/* 椤圭洰瑙勮寖鏍囧噯 */}
           <Route path="/standards" element={
             <ModuleEmptyPage
-              moduleName="项目规范标准"
+              moduleName="椤圭洰瑙勮寖鏍囧噯"
               menuItems={[
-                { path: '/standards/project-categories', label: '项目分类', icon: FolderKanbanIcon },
-                { path: '/standards/employee-levels', label: '员工级别', icon: UserIcon },
+                { path: '/standards/project-categories', label: '椤圭洰鍒嗙被', icon: FolderKanbanIcon },
                 { path: '/standards/milestone-templates', label: 'WBS里程碑', icon: FileTextIcon },
-                { path: '/standards/cost-items', label: '成本项目', icon: TagIcon },
+                { path: '/standards/employee-levels', label: '宸ユ椂鎴愭湰', icon: UserIcon },
+                { path: '/standards/cost-items', label: '鎴愭湰椤圭洰', icon: TagIcon },
                 { path: '/standards/profit-rates', label: '标准毛利率', icon: TrendingUpIcon },
               ]}
             />
           } />
-          <Route path="/standards/types" element={<ProjectTypeDefinitionPage />} />
           <Route path="/standards/wbs" element={<ProjectStandardsPage />} />
           <Route path="/standards/project-categories" element={<ProjectCategoryPage />} />
           <Route path="/standards/employee-levels" element={<EmployeeLevelPage />} />
@@ -217,18 +273,17 @@ function App() {
           <Route path="/standards/cost-items" element={<CostItemPage />} />
           <Route path="/standards/profit-rates" element={<ProfitRatePage />} />
 
-          {/* 基础设置 */}
+          {/* 鍩虹璁剧疆 */}
           <Route path="/settings" element={
             <ModuleEmptyPage
-              moduleName="基础设置"
+              moduleName="鍩虹璁剧疆"
               menuItems={[
-                { path: '/settings/departments', label: '部门管理', icon: Building2Icon },
-                { path: '/settings/employees', label: '员工管理', icon: UsersIcon },
-                { path: '/settings/materials', label: '物料管理', icon: PackageIcon },
-                { path: '/settings/customers', label: '客户管理', icon: UserIcon },
-                { path: '/settings/contracts', label: '合同管理', icon: FileTextIcon },
-                { path: '/settings/users', label: '用户管理', icon: UsersIcon },
-                { path: '/settings/roles', label: '角色权限', icon: TagIcon },
+                { path: '/settings/departments', label: '閮ㄩ棬绠＄悊', icon: Building2Icon },
+                { path: '/settings/employees', label: '鍛樺伐绠＄悊', icon: UsersIcon },
+                { path: '/settings/materials', label: '鐗╂枡绠＄悊', icon: PackageIcon },
+                { path: '/settings/customers', label: '瀹㈡埛绠＄悊', icon: UserIcon },
+                { path: '/settings/users', label: '鐢ㄦ埛绠＄悊', icon: UsersIcon },
+                { path: '/settings/roles', label: '瑙掕壊鏉冮檺', icon: TagIcon },
               ]}
             />
           } />
@@ -240,16 +295,15 @@ function App() {
           <Route path="/settings/employees" element={<EmployeePage />} />
           <Route path="/settings/materials" element={<MaterialPage />} />
           <Route path="/settings/customers" element={<CustomerPage />} />
-          <Route path="/settings/contracts" element={<ContractPage />} />
           
-          {/* 交付项目空间 - 使用嵌套路由和布局组件 */}
+          {/* 浜や粯椤圭洰绌洪棿 - 浣跨敤宓屽璺敱鍜屽竷灞€缁勪欢 */}
           <Route path="/delivery/projects/:id" element={<DeliveryProjectLayout />}>
             <Route index element={<ProjectOverviewPage />} />
             <Route path="overview" element={<ProjectOverviewPage />} />
             <Route path="overview/dashboard" element={<ProjectOverviewPage />} />
             <Route path="production" element={<ProjectProductionPage />} />
             
-            {/* 项目信息页面 - 合并多个页面 */}
+            {/* 椤圭洰淇℃伅椤甸潰 - 鍚堝苟澶氫釜椤甸潰 */}
             <Route path="production/project-info" element={<ProjectInfoPage />} />
             
             <Route path="production/basic-info" element={<ProjectBasicInfoPage />} />
@@ -264,7 +318,7 @@ function App() {
             <Route path="production/revenue-plans" element={<ProjectRevenuePlanPage />} />
             <Route path="production/collection-plans" element={<CollectionPlanPage />} />
             
-            {/* 生产管理新增路由 */}
+            {/* 鐢熶骇绠＄悊鏂板璺敱 */}
             <Route path="production/setup-forms" element={<ProductionSetupFormView />} />
             <Route path="production/stage-confirmations" element={<StageConfirmationFormPage />} />
             <Route path="production/stage-confirmations/:id" element={<StageConfirmationDetailPage />} />
@@ -283,14 +337,22 @@ function App() {
             <Route path="reports/view" element={<WorkReportViewPage />} />
           </Route>
           
-          {/* 策划项目空间 - 使用嵌套路由和布局组件 */}
+          {/* 绛栧垝椤圭洰绌洪棿 - 浣跨敤宓屽璺敱鍜屽竷灞€缁勪欢 */}
           <Route path="/planning/projects/:id" element={<PlanningProjectLayout />}>
             <Route index element={<PlanningProjectOverviewPage />} />
             <Route path="overview" element={<PlanningProjectOverviewPage />} />
-            <Route path="planning" element={<ProjectPlanningPage />} />
-            <Route path="bid" element={<ProjectBidPage />} />
-            <Route path="contract" element={<ProjectFinancePage />} />
-            <Route path="finance" element={<ProjectFinancePage />} />
+            <Route path="detail" element={<PlanningProjectDetailPage />} />
+            <Route path="planning" element={<Navigate to="detail?tab=basic-info" replace />} />
+            <Route path="tasks" element={<PlanningTaskPage />} />
+            <Route path="milestone-plan" element={<PlanningMilestonePlanPage />} />
+            <Route path="progress-tracking" element={<PlanningProgressTrackingPage />} />
+            <Route path="documents" element={<PlanningQualityDocumentPage />} />
+            <Route path="budget" element={<PlanningBudgetPage />} />
+            <Route path="bidding" element={<BiddingProjectPage />} />
+            <Route path="contracts" element={<ContractManagementPage />} />
+            <Route path="transfer" element={<PlanningTransferPage />} />
+            <Route path="logs" element={<PlanningOperationLogPage />} />
+            <Route path="value-allocation" element={<ValueAllocationFormPage />} />
             <Route path="quality/documents" element={<PlanningQualityDocumentPage />} />
             <Route path="timesheet/entry" element={<PlanningTimesheetEntryPage />} />
             <Route path="timesheet/approval" element={<PlanningTimesheetApprovalPage />} />
@@ -299,7 +361,7 @@ function App() {
           </Route>
         </Route>
         
-        {/* 404页面 */}
+        {/* 404椤甸潰 */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
@@ -308,3 +370,4 @@ function App() {
 }
 
 export default App
+
