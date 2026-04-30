@@ -161,14 +161,16 @@ function App() {
           <Route path="/sales/opportunity/create" element={<Navigate to="/planning/opportunity/create" replace />} />
           <Route path="/sales/opportunity/:id" element={<LegacyOpportunityRedirect />} />
 
-          <Route path="/planning-stage" element={<Navigate to="/planning-stage/projects" replace />} />
+          <Route path="/planning-stage" element={<Navigate to="/planning-stage/opportunities" replace />} />
+          <Route path="/planning-stage/clues" element={<Navigate to="/planning-stage/opportunities" replace />} />
+          <Route path="/planning-stage/opportunities" element={<PlanningStageSimpleListPage type="opportunities" />} />
+          <Route path="/planning-stage/opportunities/:id" element={<PlanningStageSimpleListPage type="opportunities" />} />
           <Route path="/planning-stage/projects" element={<PlanningStageProjectListPage />} />
           <Route path="/planning-stage/projects/create" element={<PlanningStageProjectCreatePage />} />
           <Route path="/planning-stage/projects/:id/*" element={<PlanningStageProjectSpacePage />} />
           <Route path="/planning-stage/tracking" element={<PlanningStageSimpleListPage type="tracking" />} />
-          <Route path="/planning-stage/reviews" element={<PlanningStageSimpleListPage type="reviews" />} />
-          <Route path="/planning-stage/documents" element={<PlanningStageSimpleListPage type="documents" />} />
           <Route path="/planning-stage/bidding" element={<PlanningStageSimpleListPage type="bidding" />} />
+          <Route path="/planning-stage/contracts" element={<PlanningStageSimpleListPage type="contracts" />} />
 
           {/* 绛栧垝绠＄悊 - 椤圭洰鍒楄〃 */}
           <Route path="/planning" element={

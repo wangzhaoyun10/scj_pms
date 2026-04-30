@@ -30,7 +30,6 @@ const planningProjectSubNavItems: SubNavItem[] = [
   { path: 'overview', label: '项目概览' },
   { path: 'planning', label: '策划管理' },
   { path: 'bid', label: '投标管理' },
-  { path: 'contract', label: '合同管理' },
   {
     path: 'quality',
     label: '质量管理',

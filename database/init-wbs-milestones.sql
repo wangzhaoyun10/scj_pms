@@ -60,7 +60,7 @@ CREATE TRIGGER update_business_subcategories_updated_at
 -- 插入示例业务小类数据
 INSERT INTO business_subcategories (id, name, code, is_active) VALUES
 ('BS001', '规划类', 'PLAN', true),
-('BS002', '设计类', 'DESIGN', true),
+('BS002', '工程设计', 'DESIGN', true),
 ('BS003', '全过程咨询类', 'FULL-CONSULT', true),
 ('BS004', '软件开发类', 'SOFTWARE', true),
 ('BS005', '工程类', 'ENGINEERING', true)
@@ -74,7 +74,7 @@ INSERT INTO wbs_milestones (id, business_subcategory_id, sort_order, wbs_code, n
 ('WM003', 'BS001', 3, 'WBS-003', '方案设计', false, true, true),
 ('WM004', 'BS001', 4, 'WBS-004', '方案评审', false, true, true),
 ('WM005', 'BS001', 5, 'WBS-005', '成果提交', true, false, true),
--- 设计类里程碑
+-- 工程设计里程碑
 ('WM006', 'BS002', 1, 'WBS-101', '设计启动', false, false, true),
 ('WM007', 'BS002', 2, 'WBS-102', '初步设计', false, false, true),
 ('WM008', 'BS002', 3, 'WBS-103', '施工图设计', false, true, true),

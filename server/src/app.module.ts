@@ -47,7 +47,7 @@ import { ExpenseItemModule } from './modules/expense-item/expense-item.module';
     // 项目分类模块
     ProjectCategoryModule,
 
-    // 员工级别模块
+    // 工时成本模块
     EmployeeLevelModule,
 
     // 标准毛利率模块

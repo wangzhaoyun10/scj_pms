@@ -177,7 +177,7 @@ BEGIN
     INSERT INTO project_categories (id, name, parent_id, code, sort_order) VALUES
     ('pc-001', '软件开发类', NULL, 'SOFTWARE', 1),
     ('pc-002', '系统集成类', NULL, 'INTEGRATION', 2),
-    ('pc-003', '规划设计类', NULL, 'DESIGN', 3),
+    ('pc-003', '工程设计', NULL, 'DESIGN', 3),
     ('pc-004', '工程实施类', NULL, 'ENGINEERING', 4),
     ('pc-005', '咨询服务类', NULL, 'CONSULTING', 5),
     ('pc-006', '智慧城市', 'pc-001', 'SMART_CITY', 1),

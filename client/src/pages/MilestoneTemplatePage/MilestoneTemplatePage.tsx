@@ -43,7 +43,7 @@ const MilestoneTemplatePage: React.FC = () => {
 
   const loadCategories = async () => {
     try {
-      const data = await projectCategoryApi.getAll();
+      const data = await projectCategoryApi.getTree();
       // 转换为树状结构
       const treeData = buildTree(data);
       setCategories(treeData);

@@ -33,7 +33,7 @@ interface IWorkflow {
 
 // Mock 流程数据
 const mockWorkflows: IWorkflow[] = [
-  { id: '1', name: '合同审批流程', module: '销售管理', status: 'active', updatedAt: '2024-03-15 14:30', version: 'v2.1', nodes: 5 },
+  { id: '1', name: '合同审批流程', module: '策划管理', status: 'active', updatedAt: '2024-03-15 14:30', version: 'v2.1', nodes: 5 },
   { id: '2', name: '项目立项审批', module: '交付管理', status: 'active', updatedAt: '2024-03-14 09:15', version: 'v1.5', nodes: 4 },
   { id: '3', name: '工时审批流程', module: '工时管理', status: 'active', updatedAt: '2024-03-13 16:45', version: 'v1.2', nodes: 3 },
   { id: '4', name: '开票申请审批', module: '财务管理', status: 'inactive', updatedAt: '2024-03-10 11:20', version: 'v1.0', nodes: 4 },
@@ -44,7 +44,7 @@ const mockWorkflows: IWorkflow[] = [
 // 模块选项
 const moduleOptions = [
   { value: 'all', label: '全部模块' },
-  { value: '销售管理', label: '销售管理' },
+  { value: '策划管理', label: '策划管理' },
   { value: '交付管理', label: '交付管理' },
   { value: '工时管理', label: '工时管理' },
   { value: '财务管理', label: '财务管理' },

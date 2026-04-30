@@ -11,6 +11,7 @@ import {
   DownloadIcon,
   FileTextIcon,
 } from 'lucide-react';
+import { readCurrentProject } from '@/utils/storage';
 import './ProjectRiskPage.css';
 
 interface ProjectRisk {
@@ -26,7 +27,7 @@ const ProjectRiskPage: React.FC = () => {
   const [risks, setRisks] = useState<ProjectRisk[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

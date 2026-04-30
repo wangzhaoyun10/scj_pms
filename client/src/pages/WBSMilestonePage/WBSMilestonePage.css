@@ -1,104 +1,413 @@
-/* WBS里程碑管理页面样式 */
+/* WBS里程碑管理页面样式 - 按照标准列表界面规范（带树形结构） */
 
 .wbs-milestone-page {
-  padding: 24px;
-  background: #F5F7FA;
+  padding: 20px;
+  background: #f5f7fa;
   min-height: 100vh;
 }
 
-.wbs-milestone-page .page-header {
+/* 工具栏 */
+.toolbar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  padding: 20px 24px;
   background: white;
+  padding: 12px 16px;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  margin-bottom: 16px;
 }
 
-.wbs-milestone-page .header-left {
+.toolbar-left {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.wbs-milestone-page .header-left svg {
-  width: 20px;
-  height: 20px;
-  color: #0066FF;
-}
-
-.wbs-milestone-page .header-left h2 {
-  font-size: 18px;
-  font-weight: 600;
-  color: #1F2937;
-  margin: 0;
-}
-
-.wbs-milestone-page .header-right {
+.toolbar-right {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.wbs-milestone-page .subcategory-select {
-  padding: 8px 12px;
-  border: 1px solid #D1D5DB;
+/* 主按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #3b82f6;
+  color: white;
+  border: none;
   border-radius: 6px;
   font-size: 14px;
-  min-width: 200px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.wbs-milestone-page .subcategory-select:focus {
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-primary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* 操作按钮 */
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* 搜索框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  width: 300px;
+}
+
+.search-box svg {
+  color: #9ca3af;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #1f2937;
   outline: none;
-  border-color: #0066FF;
 }
 
-.wbs-milestone-page .page-content {
+.search-box input::placeholder {
+  color: #9ca3af;
+}
+
+/* 过滤按钮 */
+.filter-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-toggle-btn:hover,
+.filter-toggle-btn.active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+/* 过滤面板 */
+.filter-panel {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-item label {
+  font-size: 14px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.filter-select {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1f2937;
+  background: white;
+  min-width: 120px;
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.filter-btn-secondary {
+  padding: 6px 16px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 树形结构 + 表格布局 */
+.tree-table-layout {
+  display: flex;
+  gap: 0;
   background: white;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  padding: 24px;
+  border: 1px solid #e5e7eb;
+  min-height: 500px;
 }
 
-.wbs-milestone-page .loading {
-  text-align: center;
-  padding: 40px;
-  color: #3d5da9;
+/* 左侧树形结构 */
+.tree-panel {
+  width: 240px;
+  min-width: 200px;
+  border-right: 1px solid #e5e7eb;
+  padding: 8px 0;
+  overflow-y: auto;
 }
 
-.wbs-milestone-page .empty-data {
+.tree-node-wrapper {
+  width: 100%;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tree-node:hover {
+  background: #f3f4f6;
+}
+
+.tree-node.selected {
+  background: #eff6ff;
+}
+
+.tree-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  margin-right: 4px;
+}
+
+.tree-expand-btn:hover {
+  color: #374151;
+}
+
+.tree-expand-btn .rotated {
+  transform: rotate(90deg);
+}
+
+.tree-node-label {
+  flex: 1;
+  font-size: 14px;
+  color: #374151;
+}
+
+.tree-children {
+  width: 100%;
+}
+
+/* 右侧表格区域 */
+.table-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 数据卡片 */
+.data-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.data-count {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.count-selected {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* 表格 */
+.table-wrapper {
+  flex: 1;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.data-table td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #1f2937;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.data-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.data-table tbody tr.selected {
+  background: #eff6ff;
+}
+
+/* 勾选列 */
+.col-checkbox {
+  width: 40px;
   text-align: center;
-  padding: 40px;
-  color: #3d5da9;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #3b82f6;
+}
+
+/* 编码链接（点击编辑） */
+.code-link {
+  color: #3b82f6;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.code-link:hover {
+  text-decoration: underline;
+}
+
+/* 状态徽章 */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.active {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.status-badge.inactive {
+  background: #fee2e2;
+  color: #dc2626;
 }
 
 /* 状态切换按钮 */
 .status-toggle {
+  display: inline-block;
   padding: 4px 12px;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  border: none;
   transition: all 0.2s;
+  border: none;
+  background: transparent;
 }
 
 .status-toggle.active {
-  background: #D1FAE5;
+  background: #d1fae5;
   color: #059669;
 }
 
-.status-toggle.active:hover {
-  background: #A7F3D0;
-}
-
 .status-toggle.inactive {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: #fee2e2;
+  color: #dc2626;
 }
 
-.status-toggle.inactive:hover {
-  background: #FECACA;
+.status-toggle:hover {
+  opacity: 0.8;
+}
+
+/* 空状态 */
+.empty-hint {
+  padding: 60px 20px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.loading {
+  padding: 60px 20px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.empty-data {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
 }

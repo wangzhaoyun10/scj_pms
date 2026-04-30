@@ -1,0 +1,203 @@
+.planning-project-layout {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  background: #f5f7fa;
+}
+
+.planning-project-sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 0;
+  z-index: 95;
+  width: 240px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.planning-back-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  color: #3d5da9;
+  font-size: 14px;
+  text-align: left;
+}
+
+.planning-back-button:hover {
+  background: #f9fafb;
+  color: #1f2937;
+}
+
+.planning-project-selector {
+  position: relative;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.planning-project-current {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #1f2937;
+  text-align: left;
+}
+
+.planning-project-current:hover {
+  background: #f8fafc;
+}
+
+.planning-project-current strong,
+.planning-project-current em {
+  display: block;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planning-project-current strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.planning-project-current em {
+  margin-top: 4px;
+  color: #667085;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.planning-project-current .rotated {
+  transform: rotate(90deg);
+}
+
+.planning-project-dropdown {
+  position: fixed;
+  top: 124px;
+  left: 240px;
+  width: 360px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+
+.planning-project-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+
+.planning-project-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.planning-project-options {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.planning-project-options button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.planning-project-options button:hover,
+.planning-project-options button.active {
+  background: #eff6ff;
+}
+
+.planning-project-options strong,
+.planning-project-options span {
+  display: block;
+}
+
+.planning-project-options strong {
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.planning-project-options span {
+  margin-top: 4px;
+  color: #667085;
+  font-size: 12px;
+}
+
+.planning-project-menu {
+  padding: 8px 0;
+}
+
+.planning-project-menu-group {
+  width: 100%;
+}
+
+.planning-project-menu button {
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  color: #344054;
+  font-size: 14px;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.planning-project-menu button:hover {
+  background: #f9fafb;
+  color: #1f2937;
+}
+
+.planning-project-menu button.active {
+  background: #e8f4ff;
+  color: #2563eb;
+  font-weight: 600;
+  border-right: 3px solid #2563eb;
+}
+
+.planning-project-submenu {
+  margin-left: 22px;
+  padding: 2px 0 6px 10px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.planning-project-submenu button {
+  height: 34px;
+  padding: 0 14px;
+  color: #667085;
+  font-size: 13px;
+}
+
+.planning-project-submenu button.active {
+  border-right: 0;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.planning-project-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 240px;
+  padding: 24px 24px 24px 16px;
+}

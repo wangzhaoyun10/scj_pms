@@ -105,8 +105,8 @@ const BatchAddModal: React.FC<BatchAddModalProps> = ({ onClose, onSave }) => {
                 <th style={{ width: '70px' }}>排序</th>
                 <th style={{ width: '140px' }}>里程碑编号</th>
                 <th style={{ width: '250px' }}>WBS里程碑 *</th>
-                <th style={{ width: '250px' }}>交付物 *</th>
-                <th style={{ width: '110px' }}>需要项目评审</th>
+                <th style={{ width: '250px' }}>标的物 *</th>
+                <th style={{ width: '110px' }}>需要内部评审</th>
                 <th style={{ width: '110px' }}>需要外部会议</th>
                 <th style={{ width: '80px' }}>启用</th>
                 <th style={{ width: '60px' }}>操作</th>

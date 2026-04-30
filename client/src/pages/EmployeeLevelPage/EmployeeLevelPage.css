@@ -1,62 +1,237 @@
-/* 员工级别管理页面样式 - 统一UI规范 */
+/* 工时成本管理页面样式 - 按照标准列表界面规范 */
 
 .employee-level-page {
-  padding: 24px;
-  background: #F5F7FA;
+  padding: 20px;
+  background: #f5f7fa;
   min-height: 100vh;
 }
 
-.page-header {
+/* 工具栏 */
+.toolbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
-  padding: 20px 24px;
+  justify-content: space-between;
   background: white;
+  padding: 12px 16px;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  margin-bottom: 16px;
 }
 
-.header-left {
+.toolbar-left {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.header-left svg {
-  width: 20px;
-  height: 20px;
-  color: #0066FF;
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.header-left h2 {
-  font-size: 18px;
-  font-weight: 600;
-  color: #1F2937;
-  margin: 0;
+/* 主按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.page-content {
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+/* 操作按钮 */
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* 次按钮 */
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* 搜索框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  width: 300px;
+}
+
+.search-box svg {
+  color: #9ca3af;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #1f2937;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: #9ca3af;
+}
+
+/* 过滤按钮 */
+.filter-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-toggle-btn:hover,
+.filter-toggle-btn.active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+/* 过滤面板 */
+.filter-panel {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-item label {
+  font-size: 14px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.filter-select {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1f2937;
+  background: white;
+  min-width: 120px;
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.filter-btn-secondary {
+  padding: 6px 16px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 数据卡片 */
+.data-card {
   background: white;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  padding: 24px;
+  border: 1px solid #e5e7eb;
 }
 
-.loading {
-  text-align: center;
-  padding: 40px;
-  color: #3d5da9;
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-/* 统一表格样式 */
+.data-count {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.count-selected {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* 表格 */
+.table-wrapper {
+  overflow-x: auto;
+}
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
-}
-
-.data-table thead {
-  background: #F9FAFB;
 }
 
 .data-table th {
@@ -65,38 +240,50 @@
   font-size: 14px;
   font-weight: 600;
   color: #374151;
-  border-bottom: 2px solid #E5E7EB;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .data-table td {
   padding: 12px 16px;
   font-size: 14px;
-  color: #1F2937;
-  border-bottom: 1px solid #E5E7EB;
+  color: #1f2937;
+  border-bottom: 1px solid #f3f4f6;
 }
 
 .data-table tbody tr:hover {
-  background: #F9FAFB;
+  background: #f9fafb;
 }
 
-.data-table tbody tr:nth-child(even) {
-  background: #FAFAFA;
+.data-table tbody tr.selected {
+  background: #eff6ff;
 }
 
-.data-table tbody tr:nth-child(even):hover {
-  background: #F3F4F6;
+/* 勾选列 */
+.col-checkbox {
+  width: 40px;
+  text-align: center;
 }
 
-/* 标签样式 */
-.code-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  background: #E5E7EB;
-  border-radius: 4px;
-  font-size: 12px;
-  color: #3d5da9;
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #3b82f6;
 }
 
+/* 编码链接（点击编辑） */
+.code-link {
+  color: #3b82f6;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.code-link:hover {
+  text-decoration: underline;
+}
+
+/* 状态徽章 */
 .status-badge {
   display: inline-block;
   padding: 4px 12px;
@@ -106,93 +293,27 @@
 }
 
 .status-badge.active {
-  background: #D1FAE5;
+  background: #d1fae5;
   color: #059669;
 }
 
 .status-badge.inactive {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: #fee2e2;
+  color: #dc2626;
 }
 
+/* 金额 */
 .amount {
   font-weight: 600;
-  color: #0066FF;
+  color: #3b82f6;
 }
 
-/* 操作按钮 */
-.action-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-/* 按钮样式 */
-.btn-primary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: #0066FF !important;
-  color: white;
-  border: none;
-  border-radius: 6px;
+/* 加载状态 */
+.loading {
+  padding: 60px 20px;
+  text-align: center;
+  color: #6b7280;
   font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.btn-primary:hover {
-  background: #0052CC !important;
-}
-
-.btn-secondary {
-  padding: 8px 16px;
-  background: #F3F4F6;
-  color: #374151;
-  border: 1px solid #D1D5DB;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.btn-secondary:hover {
-  background: #E5E7EB;
-}
-
-.btn-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: transparent;
-  border: 1px solid #D1D5DB;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-icon:hover {
-  background: #F3F4F6;
-  border-color: #9CA3AF;
-}
-
-.btn-icon svg {
-  width: 16px;
-  height: 16px;
-  color: #3d5da9;
-}
-
-.btn-icon.btn-danger:hover {
-  background: #FEE2E2;
-  border-color: #EF4444;
-}
-
-.btn-icon.btn-danger:hover svg {
-  color: #EF4444;
 }
 
 /* 弹窗样式 */
@@ -219,14 +340,14 @@
 
 .modal-header {
   padding: 20px 24px;
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .modal-header h3 {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: #1F2937;
+  color: #1f2937;
 }
 
 .modal-body {
@@ -237,15 +358,22 @@
 
 .modal-footer {
   padding: 16px 24px;
-  border-top: 1px solid #E5E7EB;
+  border-top: 1px solid #e5e7eb;
   display: flex;
   justify-content: flex-end;
   gap: 12px;
 }
 
 /* 表单样式 */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .form-group label {
@@ -262,10 +390,10 @@
 .form-group textarea {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #D1D5DB;
+  border: 1px solid #d1d5db;
   border-radius: 6px;
   font-size: 14px;
-  color: #1F2937;
+  color: #1f2937;
   transition: border-color 0.2s;
 }
 
@@ -273,8 +401,8 @@
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #0066FF;
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 .form-group textarea {

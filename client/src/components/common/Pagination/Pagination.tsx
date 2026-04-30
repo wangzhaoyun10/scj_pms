@@ -38,6 +38,7 @@ const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <div className="pagination">
+      <span className="pagination-text">共{totalItems}条</span>
       <span className="pagination-text">共{totalPages}页</span>
       <span className="pagination-text">第</span>
       <input

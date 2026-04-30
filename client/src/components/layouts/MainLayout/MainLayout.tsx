@@ -33,11 +33,21 @@ const mainNavItems = [
 ];
 
 const planningSubNavItems: SubNavItem[] = [
-  { path: '/planning-stage/projects', label: '策划项目列表' },
-  { path: '/planning-stage/tracking', label: '策划跟踪台账' },
-  { path: '/planning-stage/reviews', label: '审批流程台账' },
-  { path: '/planning-stage/documents', label: '资料文档台账' },
-  { path: '/planning-stage/bidding', label: '投标管理' },
+  {
+    path: '/planning-stage/opportunities',
+    label: '商机管理',
+    children: [{ path: '/planning-stage/opportunities', label: '线索/商机列表' }],
+  },
+  {
+    path: '/planning-stage/projects',
+    label: '策划空间',
+    children: [{ path: '/planning-stage/projects', label: '策划空间列表' }],
+  },
+  {
+    path: '/planning-stage/contracts',
+    label: '合同管理',
+    children: [{ path: '/planning-stage/contracts', label: '合同台账' }],
+  },
 ];
 
 const standardsSubNavItems: SubNavItem[] = [
@@ -78,8 +88,8 @@ const MainLayout: React.FC = () => {
 
   const showSidebar = () => {
     const path = location.pathname;
-    if (/^\/planning\/projects\/[^/]+/.test(path)) return false;
     if (/^\/planning-stage\/projects\/[^/]+/.test(path)) return false;
+    if (/^\/planning\/projects\/[^/]+/.test(path)) return false;
     return (
       path.startsWith('/planning-stage') ||
       path.startsWith('/planning') ||
@@ -129,7 +139,7 @@ const MainLayout: React.FC = () => {
       return;
     }
     if (path === '/planning-stage') {
-      navigate('/planning-stage/projects');
+      navigate('/planning-stage/opportunities');
       return;
     }
 

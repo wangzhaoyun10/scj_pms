@@ -16,6 +16,7 @@ import {
   RefreshCwIcon,
   PlusIcon,
 } from 'lucide-react';
+import { readCurrentProject } from '@/utils/storage';
 import './ProjectInfoPage.css';
 
 // Tab页签配置
@@ -37,7 +38,7 @@ const ProjectInfoPage: React.FC = () => {
   const [showExceptionMenu, setShowExceptionMenu] = useState(false);
 
   // 获取当前项目ID
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   // 处理保存

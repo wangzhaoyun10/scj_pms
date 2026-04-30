@@ -1,0 +1,455 @@
+/**
+ * 策划项目 - 进度跟踪页面样式
+ * 金蝶云苍穹风格：分组、分栏、分格、表头字段+列表
+ */
+
+.planning-progress-tracking-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 页面标题区 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 20px 24px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* 通用区块标题栏 */
+.section-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #fafafa;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.section-icon {
+  width: 18px;
+  height: 18px;
+  color: #2970ff;
+}
+
+/* 核心指标区 */
+.core-metrics-section {
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.metric-card {
+  padding: 20px 24px;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-card:last-child {
+  border-right: none;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-icon {
+  width: 16px;
+  height: 16px;
+  color: #2970ff;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #2970ff 0%, #1e5fd9 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-bar-fill.completion {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.progress-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.deviation-value {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.deviation-label {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* 预警徽章 */
+.warning-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.warning-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.warning-normal {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.warning-warning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.warning-danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* 里程碑进度详情区 */
+.milestone-progress-section {
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.progress-list {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.progress-item {
+  padding: 16px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.item-person {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.item-dates {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.date-separator {
+  color: #9ca3af;
+}
+
+.item-progress {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-label {
+  font-size: 13px;
+  color: #6b7280;
+  min-width: 70px;
+}
+
+.progress-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.progress-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-label {
+  font-size: 12px;
+  color: #6b7280;
+  min-width: 40px;
+}
+
+.bar-container {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.bar-fill.plan {
+  background: #9ca3af;
+}
+
+.bar-fill.actual {
+  background: #2970ff;
+}
+
+.bar-fill.actual.delayed {
+  background: #dc2626;
+}
+
+.bar-fill.actual.ahead {
+  background: #059669;
+}
+
+.deviation-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.deviation-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.deviation-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 统计汇总区 */
+.summary-section {
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  padding: 16px 24px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  border-right: 1px solid #e5e7eb;
+}
+
+.summary-item:last-child {
+  border-right: none;
+}
+
+.summary-label {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.summary-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.summary-value.completed {
+  color: #059669;
+}
+
+.summary-value.in-progress {
+  color: #2970ff;
+}
+
+.summary-value.delayed {
+  color: #dc2626;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric-card {
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .metric-card:nth-child(2) {
+    border-right: none;
+  }
+
+  .metric-card:nth-child(odd) {
+    border-right: 1px solid #e5e7eb;
+  }
+
+  .metric-card:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .planning-progress-tracking-page {
+    padding: 12px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-card {
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .metric-card:last-child {
+    border-bottom: none;
+  }
+
+  .item-progress {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .progress-info {
+    width: 100%;
+  }
+
+  .progress-bars {
+    width: 100%;
+  }
+
+  .deviation-info {
+    width: 100%;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-item {
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .summary-item:last-child {
+    border-bottom: none;
+  }
+}

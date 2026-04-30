@@ -12,6 +12,7 @@ import {
   DownloadIcon,
   FileTextIcon,
 } from 'lucide-react';
+import { readCurrentProject } from '@/utils/storage';
 import './ProjectProcurementBudgetPage.css';
 
 interface ProcurementBudget {
@@ -32,7 +33,7 @@ const ProjectProcurementBudgetPage: React.FC = () => {
   const [budgets, setBudgets] = useState<ProcurementBudget[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

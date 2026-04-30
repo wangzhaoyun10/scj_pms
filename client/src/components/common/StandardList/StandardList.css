@@ -1,0 +1,423 @@
+/* 统一列表页规范：顶部操作、按需过滤、轻量表格、底部分页 */
+
+/* 兼容既有列表页类名，避免每个页面重复维护一套视觉规范 */
+.toolbar {
+  min-height: 72px;
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+  background: #fff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+
+.toolbar-left,
+.toolbar-right {
+  gap: 12px !important;
+}
+
+.toolbar .action-button,
+.toolbar .toolbar-btn,
+.toolbar .filter-toggle-btn,
+.toolbar .btn-primary,
+.toolbar .primary-create-btn {
+  height: 40px !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.toolbar .action-button,
+.toolbar .toolbar-btn,
+.toolbar .filter-toggle-btn {
+  background: #fff !important;
+  border: 1px solid #d0d5dd !important;
+  color: #344054 !important;
+}
+
+.toolbar .btn-primary,
+.toolbar .primary-create-btn,
+.toolbar .action-button.primary {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.toolbar .search-box {
+  width: 300px !important;
+  height: 40px !important;
+  padding: 0 12px !important;
+  background: #fff !important;
+  border: 1px solid #d0d5dd !important;
+  border-radius: 6px !important;
+}
+
+.filter-panel {
+  padding: 18px 16px 20px !important;
+  margin-bottom: 16px !important;
+  background: #fff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+
+.filter-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(180px, 1fr)) !important;
+  gap: 16px 24px !important;
+  margin-bottom: 0 !important;
+}
+
+.filter-item {
+  align-items: stretch !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.filter-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+
+.data-card,
+.data-section .table-container {
+  background: #fff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+  overflow: hidden !important;
+}
+
+.card-header,
+.table-header {
+  min-height: 48px !important;
+  padding: 0 16px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.table-wrapper,
+.table-container {
+  overflow-x: visible !important;
+}
+
+.data-table th {
+  height: 46px !important;
+  padding: 0 14px !important;
+  background: #f8fafc !important;
+  color: #344054 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.data-table td {
+  height: 52px !important;
+  padding: 8px 14px !important;
+  font-size: 14px !important;
+}
+
+.standard-list-page {
+  min-height: 100%;
+  background: #f5f7fa;
+}
+
+.standard-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.standard-list-toolbar-left,
+.standard-list-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.standard-list-toolbar-right {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.standard-list-btn,
+.standard-list-primary-btn,
+.standard-list-danger-btn {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid #d0d5dd;
+  background: #fff;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.standard-list-btn:hover {
+  background: #f9fafb;
+  border-color: #98a2b3;
+}
+
+.standard-list-primary-btn {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.standard-list-primary-btn:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.standard-list-danger-btn {
+  border-color: #fda29b;
+  color: #b42318;
+}
+
+.standard-list-danger-btn:hover {
+  background: #fef3f2;
+}
+
+.standard-list-btn:disabled,
+.standard-list-primary-btn:disabled,
+.standard-list-danger-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.standard-list-search {
+  width: 300px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.standard-list-search svg {
+  color: #98a2b3;
+  flex-shrink: 0;
+}
+
+.standard-list-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #1f2937;
+  font-size: 14px;
+  outline: none;
+  box-shadow: none;
+}
+
+.standard-list-search input::placeholder {
+  color: #98a2b3;
+}
+
+.standard-list-filter-btn.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.standard-list-filter-panel {
+  margin-bottom: 16px;
+  padding: 18px 16px 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.standard-list-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 16px 24px;
+}
+
+.standard-list-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.standard-list-filter-item label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.standard-list-filter-item input,
+.standard-list-filter-item select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.standard-list-filter-item input:focus,
+.standard-list-filter-item select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.standard-list-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.standard-list-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  overflow: hidden;
+}
+
+.standard-list-card-header {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #667085;
+  font-size: 14px;
+}
+
+.standard-list-count strong,
+.count-selected {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.standard-list-table-wrap {
+  width: 100%;
+}
+
+.standard-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.standard-list-table th {
+  height: 46px;
+  padding: 0 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5e7eb;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.standard-list-table td {
+  height: 52px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1f2937;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.standard-list-table tbody tr:nth-child(even) {
+  background: #fcfcfd;
+}
+
+.standard-list-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.standard-list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.standard-list-checkbox-col {
+  width: 44px;
+  text-align: center;
+}
+
+.standard-list-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.standard-list-link-btn {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.standard-list-link-btn:hover {
+  color: #1d4ed8;
+}
+
+.standard-list-more {
+  color: #475467;
+}
+
+.standard-list-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+@media (max-width: 1200px) {
+  .standard-list-filter-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .standard-list-toolbar,
+  .standard-list-toolbar-left,
+  .standard-list-toolbar-right,
+  .standard-list-pagination {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .standard-list-search {
+    width: 100%;
+  }
+
+  .standard-list-filter-grid {
+    grid-template-columns: 1fr;
+  }
+}

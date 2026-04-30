@@ -1,19 +1,21 @@
 /**
  * 用户管理页面
- * 标准列表界面：快捷搜索、过滤方案、分页
+ * 按照标准列表界面规范重构
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   PlusIcon,
-  SearchIcon,
-  EditIcon,
   Trash2Icon,
+  SearchIcon,
+  FilterIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  RefreshCwIcon,
+  DownloadIcon,
   LockIcon,
   UnlockIcon,
   KeyIcon,
-  FilterIcon,
-  ChevronDownIcon,
 } from 'lucide-react';
 import { userApi, User } from '@/api/services';
 import { IDGenerators } from '@/utils/idGenerator';
@@ -42,9 +44,10 @@ const SettingsUsersPage: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState('all');
   const [showFilterPanel, setShowFilterPanel] = useState(false);
 
-  // 分页状态
+  // 分页和勾选状态
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   useEffect(() => {
     loadUsers();
@@ -69,7 +72,7 @@ const SettingsUsersPage: React.FC = () => {
   }, [users]);
 
   // 过滤数据
-  const filteredUsers = useMemo(() => {
+  const filteredData = useMemo(() => {
     return users.filter(user => {
       const matchSearch = !searchText ||
         user.account.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -82,23 +85,27 @@ const SettingsUsersPage: React.FC = () => {
     });
   }, [users, searchText, statusFilter, roleFilter]);
 
-  // 分页数据
-  const totalPages = Math.ceil(filteredUsers.length / pageSize);
-  const paginatedUsers = useMemo(() => {
-    const start = (currentPage - 1) * pageSize;
-    return filteredUsers.slice(start, start + pageSize);
-  }, [filteredUsers, currentPage, pageSize]);
+  // 分页计算
+  const totalPages = Math.ceil(filteredData.length / pageSize);
+  const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-  const handleSearchChange = (value: string) => {
-    setSearchText(value);
-    setCurrentPage(1);
+  // 勾选处理
+  const handleSelectAll = () => {
+    if (selectedIds.length === paginatedData.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(paginatedData.map(item => item.id));
+    }
   };
 
-  const handlePageChange = (page: number) => setCurrentPage(page);
-  const handlePageSizeChange = (size: number) => {
-    setPageSize(size);
-    setCurrentPage(1);
+  const handleSelect = (id: string) => {
+    setSelectedIds(prev =>
+      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+    );
   };
+
+  const isAllSelected = paginatedData.length > 0 && selectedIds.length === paginatedData.length;
+  const isPartialSelected = selectedIds.length > 0 && selectedIds.length < paginatedData.length;
 
   const handleAdd = () => {
     setEditingUser(null);
@@ -128,14 +135,24 @@ const SettingsUsersPage: React.FC = () => {
     setShowModal(true);
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('确定要删除这个用户吗？')) return;
+  // 批量删除
+  const handleBatchDelete = async () => {
+    if (selectedIds.length === 0) {
+      alert('请先选择要删除的用户');
+      return;
+    }
+    if (!window.confirm(`确定要删除选中的 ${selectedIds.length} 个用户吗？`)) {
+      return;
+    }
     try {
-      await userApi.delete(id);
-      setUsers(users.filter(u => u.id !== id));
+      for (const id of selectedIds) {
+        await userApi.delete(id);
+      }
+      loadUsers();
+      setSelectedIds([]);
     } catch (error) {
-      console.error('删除用户失败:', error);
-      alert('删除失败，请重试');
+      console.error('批量删除失败:', error);
+      alert('批量删除失败，请重试');
     }
   };
 
@@ -194,169 +211,230 @@ const SettingsUsersPage: React.FC = () => {
     }
   };
 
+  // 重置过滤
+  const handleResetFilter = () => {
+    setSearchText('');
+    setStatusFilter('all');
+    setRoleFilter('all');
+    setCurrentPage(1);
+  };
+
   return (
     <div className="users-page">
-      {/* 页面头部 */}
-      <div className="page-header">
-        <h1 className="page-title">用户管理</h1>
-        <button className="btn-primary" onClick={handleAdd}>
-          <PlusIcon className="w-4 h-4" />
-          新增用户
-        </button>
-      </div>
-
-      {/* 搜索和过滤栏 */}
+      {/* 工具栏 */}
       <div className="toolbar">
         <div className="toolbar-left">
+          <button className="action-button" onClick={loadUsers}>
+            <RefreshCwIcon className="w-4 h-4" />
+            <span>刷新</span>
+          </button>
+          <button className="action-button">
+            <DownloadIcon className="w-4 h-4" />
+            <span>导出</span>
+          </button>
+          <button className="btn-primary" onClick={handleAdd}>
+            <PlusIcon className="w-4 h-4" />
+            <span>新增</span>
+          </button>
+          {selectedIds.length > 0 && (
+            <button className="action-button" onClick={handleBatchDelete}>
+              <Trash2Icon className="w-4 h-4" />
+              <span>删除 ({selectedIds.length})</span>
+            </button>
+          )}
+        </div>
+        <div className="toolbar-right">
           <div className="search-box">
             <SearchIcon className="w-4 h-4" />
             <input
               type="text"
               placeholder="搜索账号、姓名、部门或角色..."
               value={searchText}
-              onChange={(e) => handleSearchChange(e.target.value)}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setCurrentPage(1);
+              }}
             />
           </div>
           <button
-            className={`filter-btn ${showFilterPanel ? 'active' : ''}`}
+            className={`filter-toggle-btn ${showFilterPanel ? 'active' : ''}`}
             onClick={() => setShowFilterPanel(!showFilterPanel)}
           >
             <FilterIcon className="w-4 h-4" />
-            <span>过滤方案</span>
-            <ChevronDownIcon className="w-3 h-3" />
+            <span>过滤</span>
+            {showFilterPanel ? <ChevronUpIcon className="w-3 h-3" /> : <ChevronDownIcon className="w-3 h-3" />}
           </button>
-        </div>
-        <div className="toolbar-right">
-          <span className="data-count">共 {filteredUsers.length} 条数据</span>
         </div>
       </div>
 
       {/* 过滤面板 */}
       {showFilterPanel && (
         <div className="filter-panel">
-          <div className="filter-item">
-            <label>状态</label>
-            <select
-              value={statusFilter}
-              onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
-            >
-              <option value="all">全部状态</option>
-              <option value="enabled">启用</option>
-              <option value="disabled">禁用</option>
-            </select>
+          <div className="filter-row">
+            <div className="filter-item">
+              <label>状态</label>
+              <select
+                className="filter-select"
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+              >
+                <option value="all">全部</option>
+                <option value="enabled">启用</option>
+                <option value="disabled">禁用</option>
+              </select>
+            </div>
+            <div className="filter-item">
+              <label>角色</label>
+              <select
+                className="filter-select"
+                value={roleFilter}
+                onChange={(e) => {
+                  setRoleFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+              >
+                <option value="all">全部</option>
+                {roleOptions.map(role => (
+                  <option key={role} value={role}>{role}</option>
+                ))}
+              </select>
+            </div>
           </div>
-          <div className="filter-item">
-            <label>角色</label>
-            <select
-              value={roleFilter}
-              onChange={(e) => { setRoleFilter(e.target.value); setCurrentPage(1); }}
-            >
-              <option value="all">全部角色</option>
-              {roleOptions.map(role => (
-                <option key={role} value={role}>{role}</option>
-              ))}
-            </select>
+          <div className="filter-actions">
+            <button className="filter-btn-secondary" onClick={handleResetFilter}>重置</button>
           </div>
-          <button
-            className="reset-btn"
-            onClick={() => {
-              setStatusFilter('all');
-              setRoleFilter('all');
-              setSearchText('');
-              setCurrentPage(1);
-            }}
-          >
-            重置
-          </button>
         </div>
       )}
 
-      {/* 数据表格 */}
-      <div className="data-section">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>账号</th>
-              <th>姓名</th>
-              <th>部门</th>
-              <th>角色</th>
-              <th>状态</th>
-              <th>邮箱</th>
-              <th>电话</th>
-              <th>最后登录时间</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan={9} className="loading-cell">加载中...</td></tr>
-            ) : paginatedUsers.length === 0 ? (
-              <tr><td colSpan={9} className="empty-cell">暂无数据</td></tr>
-            ) : (
-              paginatedUsers.map(user => (
-                <tr key={user.id}>
-                  <td>{user.account}</td>
-                  <td>{user.name}</td>
-                  <td>{user.department}</td>
-                  <td>{user.role}</td>
-                  <td>
-                    <span className={`status-badge ${user.status}`}>
-                      {user.status === 'enabled' ? '启用' : '禁用'}
-                    </span>
-                  </td>
-                  <td>{user.email}</td>
-                  <td>{user.phone}</td>
-                  <td>{user.lastLoginTime}</td>
-                  <td>
-                    <div className="action-buttons">
-                      <button className="btn-icon" onClick={() => handleEdit(user)} title="编辑">
-                        <EditIcon className="w-4 h-4" />
-                      </button>
-                      <button className="btn-icon" onClick={() => handleToggleStatus(user)} title={user.status === 'enabled' ? '禁用' : '启用'}>
-                        {user.status === 'enabled' ? <LockIcon className="w-4 h-4" /> : <UnlockIcon className="w-4 h-4" />}
-                      </button>
-                      <button className="btn-icon" onClick={() => handleResetPassword(user)} title="重置密码">
-                        <KeyIcon className="w-4 h-4" />
-                      </button>
-                      <button className="btn-icon btn-danger" onClick={() => handleDelete(user.id)} title="删除">
-                        <Trash2Icon className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+      {/* 数据卡片 */}
+      <div className="data-card">
+        {loading ? (
+          <div className="loading">加载中...</div>
+        ) : (
+          <>
+            <div className="card-header">
+              <span className="data-count">
+                {selectedIds.length > 0 ? (
+                  <>已选<span className="count-selected">{selectedIds.length}</span>条，共{filteredData.length}条</>
+                ) : (
+                  <>共{filteredData.length}条</>
+                )}
+              </span>
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                pageSize={pageSize}
+                totalItems={filteredData.length}
+                onPageChange={setCurrentPage}
+                onPageSizeChange={(size) => {
+                  setPageSize(size);
+                  setCurrentPage(1);
+                  setSelectedIds([]);
+                }}
+              />
+            </div>
+            <div className="table-wrapper">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th className="col-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={isAllSelected}
+                        ref={input => {
+                          if (input) input.indeterminate = isPartialSelected;
+                        }}
+                        onChange={handleSelectAll}
+                        className="checkbox"
+                      />
+                    </th>
+                    <th>账号</th>
+                    <th>姓名</th>
+                    <th>部门</th>
+                    <th>角色</th>
+                    <th>邮箱</th>
+                    <th>电话</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {paginatedData.length === 0 ? (
+                    <tr>
+                      <td colSpan={9} className="empty-data">暂无数据</td>
+                    </tr>
+                  ) : (
+                    paginatedData.map((user) => {
+                      const isSelected = selectedIds.includes(user.id);
+                      return (
+                        <tr key={user.id} className={isSelected ? 'selected' : ''}>
+                          <td className="col-checkbox">
+                            <input
+                              type="checkbox"
+                              checked={isSelected}
+                              onChange={() => handleSelect(user.id)}
+                              className="checkbox"
+                            />
+                          </td>
+                          <td>
+                            <span className="code-link" onClick={() => handleEdit(user)}>
+                              {user.account}
+                            </span>
+                          </td>
+                          <td>{user.name}</td>
+                          <td>{user.department}</td>
+                          <td>{user.role}</td>
+                          <td>{user.email || '-'}</td>
+                          <td>{user.phone || '-'}</td>
+                          <td>
+                            <span className={`status-badge ${user.status}`}>
+                              {user.status === 'enabled' ? '启用' : '禁用'}
+                            </span>
+                          </td>
+                          <td>
+                            <div className="action-buttons">
+                              <button
+                                className="btn-icon"
+                                onClick={() => handleToggleStatus(user)}
+                                title={user.status === 'enabled' ? '禁用' : '启用'}
+                              >
+                                {user.status === 'enabled' ? <LockIcon className="w-4 h-4" /> : <UnlockIcon className="w-4 h-4" />}
+                              </button>
+                              <button
+                                className="btn-icon"
+                                onClick={() => handleResetPassword(user)}
+                                title="重置密码"
+                              >
+                                <KeyIcon className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
       </div>
-
-      {/* 分页 */}
-      {filteredUsers.length > 0 && (
-        <div className="pagination-wrapper">
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            pageSize={pageSize}
-            totalItems={filteredUsers.length}
-            onPageChange={handlePageChange}
-            onPageSizeChange={handlePageSizeChange}
-          />
-        </div>
-      )}
 
       {/* 新增/编辑用户模态框 */}
       {showModal && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>{editingUser ? '编辑用户' : '新增用户'}</h2>
-              <button className="close-button" onClick={() => setShowModal(false)}>&times;</button>
+              <h3>{editingUser ? '编辑用户' : '新增用户'}</h3>
             </div>
             <form onSubmit={handleSubmit}>
               <div className="modal-body">
                 <div className="form-row">
                   <div className="form-group">
-                    <label>账号 <span className="required">*</span></label>
+                    <label>账号 *</label>
                     <input
                       type="text"
                       value={formData.account}
@@ -366,7 +444,7 @@ const SettingsUsersPage: React.FC = () => {
                     />
                   </div>
                   <div className="form-group">
-                    <label>姓名 <span className="required">*</span></label>
+                    <label>姓名 *</label>
                     <input
                       type="text"
                       value={formData.name}
@@ -440,8 +518,7 @@ const SettingsUsersPage: React.FC = () => {
         <div className="modal-overlay" onClick={() => setShowPasswordModal(false)}>
           <div className="modal-content small" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>重置密码</h2>
-              <button className="close-button" onClick={() => setShowPasswordModal(false)}>&times;</button>
+              <h3>重置密码</h3>
             </div>
             <form onSubmit={handlePasswordSubmit}>
               <div className="modal-body">

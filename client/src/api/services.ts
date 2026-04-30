@@ -29,6 +29,7 @@ export interface ProjectCategory {
   name: string;
   parent_id: string | null;
   parent_name: string;
+  sort_order: number;
   status: 'active' | 'inactive';
   description: string;
   created_at?: string;
@@ -47,6 +48,20 @@ export const projectCategoryApi = {
       return response.data.data;
     } catch (error) {
       logger.error('获取项目分类列表失败', error);
+      throw error;
+    }
+  },
+
+  // 获取项目分类树状结构
+  async getTree(): Promise<ProjectCategory[]> {
+    try {
+      const response = await axiosForBackend({
+        url: '/api/project-categories/tree',
+        method: 'GET',
+      });
+      return response.data.data;
+    } catch (error) {
+      logger.error('获取项目分类树失败', error);
       throw error;
     }
   },
@@ -109,7 +124,7 @@ export const projectCategoryApi = {
   },
 };
 
-// ==================== 员工级别 API ====================
+// ==================== 工时成本 API ====================
 
 export interface EmployeeLevel {
   id: string;
@@ -131,7 +146,7 @@ export const employeeLevelApi = {
       });
       return response.data.data;
     } catch (error) {
-      logger.error('获取员工级别列表失败', error);
+      logger.error('获取工时成本列表失败', error);
       throw error;
     }
   },
@@ -145,7 +160,7 @@ export const employeeLevelApi = {
       });
       return response.data.data;
     } catch (error) {
-      logger.error('创建员工级别失败', error);
+      logger.error('创建工时成本失败', error);
       throw error;
     }
   },
@@ -159,7 +174,7 @@ export const employeeLevelApi = {
       });
       return response.data.data;
     } catch (error) {
-      logger.error('更新员工级别失败', error);
+      logger.error('更新工时成本失败', error);
       throw error;
     }
   },
@@ -171,7 +186,7 @@ export const employeeLevelApi = {
         method: 'DELETE',
       });
     } catch (error) {
-      logger.error('删除员工级别失败', error);
+      logger.error('删除工时成本失败', error);
       throw error;
     }
   },

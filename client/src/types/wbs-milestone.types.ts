@@ -7,7 +7,7 @@ export interface WBSMilestone {
   sort_order: number;
   wbs_code: string | null;
   name: string;
-  deliverable?: string; // 交付物
+  deliverable?: string; // 标的物
   has_stage_confirmation: boolean;
   has_external_review: boolean;
   is_active: boolean;
@@ -20,7 +20,7 @@ export interface WBSMilestoneFormData {
   sort_order: number;
   wbs_code: string;
   name: string;
-  deliverable: string; // 交付物
+  deliverable: string; // 标的物
   has_stage_confirmation: boolean;
   has_external_review: boolean;
   is_active: boolean;

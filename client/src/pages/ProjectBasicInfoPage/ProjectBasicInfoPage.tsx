@@ -16,6 +16,7 @@ import {
   XCircleIcon,
   PlayCircleIcon,
 } from 'lucide-react';
+import { readCurrentProject } from '@/utils/storage';
 import './ProjectBasicInfoPage.css';
 
 interface ProjectBasicInfo {
@@ -62,7 +63,7 @@ const ProjectBasicInfoPage: React.FC = () => {
   const [editMode, setEditMode] = useState(false);
 
   // 获取当前项目ID
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

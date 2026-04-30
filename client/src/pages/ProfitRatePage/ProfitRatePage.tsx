@@ -1,14 +1,24 @@
 /**
  * 标准毛利率管理页面
- * 全屏表格显示，包含项目大类和项目小类列
+ * 按照标准列表界面规范重构
  */
 
-import React, { useState, useEffect } from 'react';
-import { TrendingUpIcon, PlusIcon, EditIcon, Trash2Icon } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  PlusIcon,
+  Trash2Icon,
+  SearchIcon,
+  FilterIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  RefreshCwIcon,
+  DownloadIcon,
+} from 'lucide-react';
 import type { StandardProfitRate, ProfitRateFormData } from '@/types/base-data.types';
 import { profitRateApi } from '@/services/base-data.api';
 import { projectCategoryApi } from '@/api/services';
 import { IDGenerators } from '@/utils/idGenerator';
+import Pagination from '@/components/common/Pagination/Pagination';
 import './ProfitRatePage.css';
 
 interface Category {
@@ -33,6 +43,16 @@ const ProfitRatePage: React.FC = () => {
     is_active: true,
   });
 
+  // 搜索和过滤状态
+  const [searchText, setSearchText] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [showFilterPanel, setShowFilterPanel] = useState(false);
+
+  // 分页和勾选状态
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
   useEffect(() => {
     loadData();
   }, []);
@@ -40,11 +60,9 @@ const ProfitRatePage: React.FC = () => {
   const loadData = async () => {
     setLoading(true);
     try {
-      // 加载项目分类
       const categoriesData = await projectCategoryApi.getAll();
       setCategories(categoriesData);
-      
-      // 加载所有毛利率标准
+
       const response = await profitRateApi.getList();
       if (response.success && response.data) {
         setProfitRates(response.data);
@@ -58,21 +76,59 @@ const ProfitRatePage: React.FC = () => {
 
   const getCategoryInfo = (categoryId: string) => {
     const category = categories.find(c => c.id === categoryId);
-    if (!category) return { parentName: '-', childName: '-' };
-    
+    if (!category) return { parentName: '-', childName: '-', code: '-' };
+
     if (category.parent_id) {
       const parent = categories.find(c => c.id === category.parent_id);
       return {
         parentName: parent?.name || '-',
         childName: category.name,
+        code: category.code || '-',
       };
     } else {
       return {
         parentName: category.name,
         childName: '-',
+        code: category.code || '-',
       };
     }
   };
+
+  // 过滤数据
+  const filteredData = useMemo(() => {
+    return profitRates.filter(item => {
+      const { parentName, childName } = getCategoryInfo(item.project_type_id);
+      const matchSearch = !searchText ||
+        parentName.toLowerCase().includes(searchText.toLowerCase()) ||
+        childName.toLowerCase().includes(searchText.toLowerCase());
+      const matchStatus = statusFilter === 'all' ||
+        (statusFilter === 'active' && item.is_active) ||
+        (statusFilter === 'inactive' && !item.is_active);
+      return matchSearch && matchStatus;
+    });
+  }, [profitRates, searchText, statusFilter, categories]);
+
+  // 分页计算
+  const totalPages = Math.ceil(filteredData.length / pageSize);
+  const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  // 勾选处理
+  const handleSelectAll = () => {
+    if (selectedIds.length === paginatedData.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(paginatedData.map(item => item.id));
+    }
+  };
+
+  const handleSelect = (id: string) => {
+    setSelectedIds(prev =>
+      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+    );
+  };
+
+  const isAllSelected = paginatedData.length > 0 && selectedIds.length === paginatedData.length;
+  const isPartialSelected = selectedIds.length > 0 && selectedIds.length < paginatedData.length;
 
   const handleAdd = () => {
     setEditingRate(null);
@@ -98,44 +154,35 @@ const ProfitRatePage: React.FC = () => {
     setShowModal(true);
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('确定要删除这个毛利率标准吗？')) {
+  // 批量删除
+  const handleBatchDelete = async () => {
+    if (selectedIds.length === 0) {
+      alert('请先选择要删除的标准');
       return;
     }
-
+    if (!window.confirm(`确定要删除选中的 ${selectedIds.length} 个标准吗？`)) {
+      return;
+    }
     try {
-      const response = await profitRateApi.delete(id);
-      if (response.success) {
-        await loadData();
-      } else {
-        alert(response.error || '删除失败');
+      for (const id of selectedIds) {
+        await profitRateApi.delete(id);
       }
+      loadData();
+      setSelectedIds([]);
     } catch (error) {
-      console.error('删除毛利率标准失败:', error);
-      alert('删除失败，请重试');
+      console.error('批量删除失败:', error);
+      alert('批量删除失败，请重试');
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 验证
     const errors: string[] = [];
-    
+
     if (!formData.project_type_id) {
       errors.push('请选择项目分类');
     }
-    if (formData.min_profit_rate === undefined || formData.min_profit_rate === null) {
-      errors.push('请填写最低毛利率');
-    }
-    if (formData.standard_profit_rate === undefined || formData.standard_profit_rate === null) {
-      errors.push('请填写标准毛利率');
-    }
-    if (formData.max_profit_rate === undefined || formData.max_profit_rate === null) {
-      errors.push('请填写最高毛利率');
-    }
-
-    // 验证逻辑关系
     if (formData.min_profit_rate >= formData.standard_profit_rate) {
       errors.push('最低毛利率必须小于标准毛利率');
     }
@@ -150,23 +197,19 @@ const ProfitRatePage: React.FC = () => {
 
     try {
       if (editingRate) {
-        // 更新
         const response = await profitRateApi.update(editingRate.id, formData);
         if (response.success) {
-          alert('更新成功');
           setShowModal(false);
           await loadData();
         } else {
           alert(response.error || '更新失败');
         }
       } else {
-        // 新增 - 使用统一ID生成工具
         const response = await profitRateApi.create({
           ...formData,
           id: IDGenerators.profitRate(),
         });
         if (response.success) {
-          alert('保存成功');
           setShowModal(false);
           await loadData();
         } else {
@@ -179,6 +222,13 @@ const ProfitRatePage: React.FC = () => {
     }
   };
 
+  // 重置过滤
+  const handleResetFilter = () => {
+    setSearchText('');
+    setStatusFilter('all');
+    setCurrentPage(1);
+  };
+
   const formatProfitRate = (rate: number | undefined | null) => {
     if (rate === undefined || rate === null) {
       return '0%';
@@ -188,95 +238,178 @@ const ProfitRatePage: React.FC = () => {
 
   return (
     <div className="profit-rate-page">
-      <div className="page-header">
-        <div className="header-left">
-          <TrendingUpIcon className="w-5 h-5" />
-          <h2>标准毛利率管理</h2>
+      {/* 工具栏 */}
+      <div className="toolbar">
+        <div className="toolbar-left">
+          <button className="action-button">
+            <RefreshCwIcon className="w-4 h-4" />
+            <span>刷新</span>
+          </button>
+          <button className="action-button">
+            <DownloadIcon className="w-4 h-4" />
+            <span>导出</span>
+          </button>
+          <button className="btn-primary" onClick={handleAdd}>
+            <PlusIcon className="w-4 h-4" />
+            <span>新增</span>
+          </button>
+          {selectedIds.length > 0 && (
+            <button className="action-button" onClick={handleBatchDelete}>
+              <Trash2Icon className="w-4 h-4" />
+              <span>删除 ({selectedIds.length})</span>
+            </button>
+          )}
         </div>
-        <button className="action-button primary" onClick={handleAdd}>
-          <PlusIcon className="w-4 h-4" />
-          新增标准
-        </button>
+        <div className="toolbar-right">
+          <div className="search-box">
+            <SearchIcon className="w-4 h-4" />
+            <input
+              type="text"
+              placeholder="搜索项目大类或小类..."
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setCurrentPage(1);
+              }}
+            />
+          </div>
+          <button
+            className={`filter-toggle-btn ${showFilterPanel ? 'active' : ''}`}
+            onClick={() => setShowFilterPanel(!showFilterPanel)}
+          >
+            <FilterIcon className="w-4 h-4" />
+            <span>过滤</span>
+            {showFilterPanel ? <ChevronUpIcon className="w-3 h-3" /> : <ChevronDownIcon className="w-3 h-3" />}
+          </button>
+        </div>
       </div>
 
-      <div className="page-content">
+      {/* 过滤面板 */}
+      {showFilterPanel && (
+        <div className="filter-panel">
+          <div className="filter-row">
+            <div className="filter-item">
+              <label>状态</label>
+              <select
+                className="filter-select"
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+              >
+                <option value="all">全部</option>
+                <option value="active">启用</option>
+                <option value="inactive">禁用</option>
+              </select>
+            </div>
+          </div>
+          <div className="filter-actions">
+            <button className="filter-btn-secondary" onClick={handleResetFilter}>重置</button>
+          </div>
+        </div>
+      )}
+
+      {/* 数据卡片 */}
+      <div className="data-card">
         {loading ? (
           <div className="loading">加载中...</div>
-        ) : profitRates.length > 0 ? (
-          <div className="profit-rate-table-container">
-            <table className="profit-rate-table">
-              <thead>
-                <tr>
-                  <th>序号</th>
-                  <th>项目大类</th>
-                  <th>项目小类</th>
-                  <th>最低毛利率</th>
-                  <th>标准毛利率</th>
-                  <th>最高毛利率</th>
-                  <th>状态</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                {profitRates.map((rate, index) => {
-                  const { parentName, childName } = getCategoryInfo(rate.project_type_id);
-                  return (
-                    <tr key={rate.id}>
-                      <td>{index + 1}</td>
-                      <td>{parentName}</td>
-                      <td>{childName}</td>
-                      <td>{formatProfitRate(rate.min_profit_rate)}</td>
-                      <td>{formatProfitRate(rate.standard_profit_rate)}</td>
-                      <td>{formatProfitRate(rate.max_profit_rate)}</td>
-                      <td>
-                        <span className={`status-badge ${rate.is_active ? 'active' : 'inactive'}`}>
-                          {rate.is_active ? '启用' : '禁用'}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="table-actions">
-                          <button
-                            className="table-action-btn edit"
-                            onClick={() => handleEdit(rate)}
-                            title="编辑"
-                          >
-                            <EditIcon className="w-4 h-4" />
-                          </button>
-                          <button
-                            className="table-action-btn delete"
-                            onClick={() => handleDelete(rate.id)}
-                            title="删除"
-                          >
-                            <Trash2Icon className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
         ) : (
-          <div className="empty-state">
-            <TrendingUpIcon className="w-12 h-12" />
-            <p>暂无毛利率标准</p>
-            <button className="action-button primary" onClick={handleAdd}>
-              <PlusIcon className="w-4 h-4" />
-              新增标准
-            </button>
-          </div>
+          <>
+            <div className="card-header">
+              <span className="data-count">
+                {selectedIds.length > 0 ? (
+                  <>已选<span className="count-selected">{selectedIds.length}</span>条，共{filteredData.length}条</>
+                ) : (
+                  <>共{filteredData.length}条</>
+                )}
+              </span>
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                pageSize={pageSize}
+                totalItems={filteredData.length}
+                onPageChange={setCurrentPage}
+                onPageSizeChange={(size) => {
+                  setPageSize(size);
+                  setCurrentPage(1);
+                  setSelectedIds([]);
+                }}
+              />
+            </div>
+            <div className="table-wrapper">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th className="col-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={isAllSelected}
+                        ref={input => {
+                          if (input) input.indeterminate = isPartialSelected;
+                        }}
+                        onChange={handleSelectAll}
+                        className="checkbox"
+                      />
+                    </th>
+                    <th>项目大类</th>
+                    <th>项目小类</th>
+                    <th>最低毛利率</th>
+                    <th>标准毛利率</th>
+                    <th>最高毛利率</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {paginatedData.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="empty-data">暂无数据</td>
+                    </tr>
+                  ) : (
+                    paginatedData.map((rate) => {
+                      const { parentName, childName, code } = getCategoryInfo(rate.project_type_id);
+                      const isSelected = selectedIds.includes(rate.id);
+                      return (
+                        <tr key={rate.id} className={isSelected ? 'selected' : ''}>
+                          <td className="col-checkbox">
+                            <input
+                              type="checkbox"
+                              checked={isSelected}
+                              onChange={() => handleSelect(rate.id)}
+                              className="checkbox"
+                            />
+                          </td>
+                          <td>{parentName}</td>
+                          <td>
+                            <span className="code-link" onClick={() => handleEdit(rate)}>
+                              {childName}
+                            </span>
+                          </td>
+                          <td>{formatProfitRate(rate.min_profit_rate)}</td>
+                          <td className="highlight">{formatProfitRate(rate.standard_profit_rate)}</td>
+                          <td>{formatProfitRate(rate.max_profit_rate)}</td>
+                          <td>
+                            <span className={`status-badge ${rate.is_active ? 'active' : 'inactive'}`}>
+                              {rate.is_active ? '启用' : '禁用'}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
+      {/* 新增/编辑弹窗 */}
       {showModal && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>{editingRate ? '编辑毛利率标准' : '新增毛利率标准'}</h2>
-              <button className="close-button" onClick={() => setShowModal(false)}>
-                ×
-              </button>
+              <h3>{editingRate ? '编辑毛利率标准' : '新增毛利率标准'}</h3>
             </div>
             <form onSubmit={handleSubmit}>
               <div className="modal-body">
@@ -295,54 +428,54 @@ const ProfitRatePage: React.FC = () => {
                     ))}
                   </select>
                 </div>
-                <div className="form-group">
-                  <label>最低毛利率 (%) *</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={formData.min_profit_rate}
-                    onChange={(e) => setFormData({ ...formData, min_profit_rate: Number(e.target.value) })}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label>标准毛利率 (%) *</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={formData.standard_profit_rate}
-                    onChange={(e) => setFormData({ ...formData, standard_profit_rate: Number(e.target.value) })}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label>最高毛利率 (%) *</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={formData.max_profit_rate}
-                    onChange={(e) => setFormData({ ...formData, max_profit_rate: Number(e.target.value) })}
-                    required
-                  />
-                </div>
-                <div className="form-group checkbox-group">
-                  <label>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>最低毛利率 (%) *</label>
                     <input
-                      type="checkbox"
-                      checked={formData.is_active}
-                      onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
+                      type="number"
+                      step="0.01"
+                      value={formData.min_profit_rate}
+                      onChange={(e) => setFormData({ ...formData, min_profit_rate: Number(e.target.value) })}
+                      required
                     />
-                    启用
-                  </label>
+                  </div>
+                  <div className="form-group">
+                    <label>标准毛利率 (%) *</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      value={formData.standard_profit_rate}
+                      onChange={(e) => setFormData({ ...formData, standard_profit_rate: Number(e.target.value) })}
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>最高毛利率 (%) *</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      value={formData.max_profit_rate}
+                      onChange={(e) => setFormData({ ...formData, max_profit_rate: Number(e.target.value) })}
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="checkbox-label">
+                      <input
+                        type="checkbox"
+                        checked={formData.is_active}
+                        onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
+                      />
+                      启用
+                    </label>
+                  </div>
                 </div>
               </div>
               <div className="modal-footer">
-                <button type="button" className="action-button" onClick={() => setShowModal(false)}>
-                  取消
-                </button>
-                <button type="submit" className="action-button primary">
-                  保存
-                </button>
+                <button type="button" className="btn-secondary" onClick={() => setShowModal(false)}>取消</button>
+                <button type="submit" className="btn-primary">保存</button>
               </div>
             </form>
           </div>

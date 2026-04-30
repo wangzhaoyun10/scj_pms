@@ -50,8 +50,7 @@ const themeLabels: Record<Theme, { name: string; icon: string }> = {
 // 主导航项
 const mainNavItems = [
   { path: '/', label: '我的工作台', icon: HomeIcon },
-  { path: '/sales/opportunity', label: '销售管理', icon: BriefcaseIcon },
-  { path: '/planning/projects', label: '策划管理', icon: BriefcaseIcon },
+  { path: '/planning/opportunity', label: '策划管理', icon: BriefcaseIcon },
   { path: '/delivery/projects', label: '交付管理', icon: FolderKanbanIcon },
   { path: '/quality', label: '质量管理', icon: ShieldCheckIcon },
   { path: '/timesheet', label: '工时管理', icon: ClockIcon },
@@ -63,12 +62,7 @@ const mainNavItems = [
 const standardsSubNavItems: SubNavItem[] = [
   { path: '/standards/types', label: '项目类型定义' },
   { path: '/standards/wbs', label: 'WBS里程碑设置' },
-];
-
-// 销售管理二级菜单基础项
-const salesSubNavItems: SubNavItem[] = [
-  { path: '/sales/opportunity', label: '商机管理' },
-  { path: '/sales/customer', label: '客户管理' },
+  { path: '/standards/employee-levels', label: '工时成本' },
 ];
 
 // 策划项目列表（用于快速切换）
@@ -101,8 +95,23 @@ const deliveryProjects = [
   { id: '5', name: '惠州智慧停车系统规划' },
 ];
 
-// 策划管理二级菜单基础项 - 点击策划管理只显示项目列表
+// 策划管理二级菜单基础项
 const planningBaseSubNavItems: SubNavItem[] = [
+  { path: '/planning/opportunity', label: '商机管理' },
+  {
+    path: '/planning/contracts/ledger',
+    label: '合同管理',
+    isGroup: true,
+    children: [
+      { path: '/planning/contracts/ledger', label: '合同台账' },
+      { path: '/planning/contracts/signing', label: '合同签订' },
+      { path: '/planning/contracts/change', label: '合同变更' },
+      { path: '/planning/contracts/billing', label: '合同开票' },
+      { path: '/planning/contracts/payment', label: '合同收款' },
+      { path: '/planning/contracts/revenue', label: '合同收入' },
+      { path: '/planning/contracts/close', label: '合同关闭' },
+    ],
+  },
   { path: '/planning/projects', label: '策划项目列表' },
 ];
 
@@ -168,10 +177,28 @@ const deliveryProjectSubNavItems: SubNavItem[] = [
 
 // 策划项目空间二级菜单 - 重构后结构
 const planningProjectSubNavItems: SubNavItem[] = [
-  { path: 'overview', label: '项目概览' },
-  { path: 'planning', label: '策划管理' },
-  { path: 'bid', label: '投标管理' },
-  { path: 'contract', label: '合同管理' },
+  { path: 'overview', label: '项目概况' },
+  { path: 'detail', label: '项目信息' },
+  { path: 'detail?tab=basic-info', label: '策划立项' },
+  { path: 'planning', label: '方案策划' },
+  { path: 'detail?tab=solution-budget', label: '方案预算' },
+  { path: 'value-allocation', label: '产值分配' },
+  { path: 'detail?tab=planning-tracking', label: '策划跟踪' },
+  {
+    path: 'bid',
+    label: '投标管理',
+    isGroup: true,
+    children: [
+      { path: 'bid', label: '投标项目' },
+      { path: 'bid?section=planning', label: '投标策划' },
+      { path: 'bid?section=approval', label: '投标呈批' },
+      { path: 'bid?section=file-approval', label: '投标文件审批' },
+      { path: 'bid?section=result', label: '投标结果登记' },
+    ],
+  },
+  { path: 'detail?tab=attachments', label: '附件资料' },
+  { path: 'detail?tab=approval-records', label: '审批记录' },
+  { path: 'detail?tab=operation-logs', label: '操作日志' },
   {
     path: 'quality',
     label: '质量管理',
@@ -277,7 +304,6 @@ const Layout = () => {
 
   // 判断当前路由
   const isPlanningRoute = location.pathname.startsWith('/planning');
-  const isSalesRoute = location.pathname.startsWith('/sales');
   const isSettingsRoute = location.pathname.startsWith('/settings');
   const isStandardsRoute = location.pathname.startsWith('/standards');
   const isDeliveryProjectRoute = location.pathname.startsWith('/delivery/projects/');
@@ -286,8 +312,6 @@ const Layout = () => {
 
   // 获取二级菜单项
   const getSubNavItems = () => {
-    if (isSalesRoute) return salesSubNavItems;
-    // 策划管理点击后只显示项目列表，进入项目空间后才显示左侧菜单
     if (isPlanningRoute && !isPlanningProjectRoute) return planningBaseSubNavItems;
     if (isStandardsRoute) return standardsSubNavItems;
     if (isSettingsRoute) return settingsSubNavItems;
@@ -309,9 +333,8 @@ const Layout = () => {
   };
 
   const subNavItems = getSubNavItems();
-  // 策划管理一级菜单（/planning/projects）不显示左侧菜单
   // 交付和策划项目空间使用自己的布局组件，不显示标准侧边栏
-  const showSidebar = isSalesRoute || isStandardsRoute || isSettingsRoute || location.pathname.startsWith('/timesheet');
+  const showSidebar = (isPlanningRoute && !isPlanningProjectRoute) || isStandardsRoute || isSettingsRoute || location.pathname.startsWith('/timesheet');
 
   return (
     <div className="min-h-screen bg-background">

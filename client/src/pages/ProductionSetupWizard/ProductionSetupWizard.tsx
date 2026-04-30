@@ -290,7 +290,7 @@ const BasicInfoStep: React.FC<any> = ({ formData, setFormData, type }) => {
             <option value="">请选择业务大类</option>
             <option value="cat-001">软件开发类</option>
             <option value="cat-002">系统集成类</option>
-            <option value="cat-003">规划设计类</option>
+            <option value="cat-003">工程设计</option>
           </select>
         </div>
 

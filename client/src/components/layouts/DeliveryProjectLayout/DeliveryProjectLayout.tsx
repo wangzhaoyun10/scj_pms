@@ -3,7 +3,7 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Outlet, useNavigate, useLocation, useParams } from 'react-router-dom';
 import {
   ChevronLeftIcon,
   ChevronDownIcon,
@@ -17,18 +17,24 @@ import {
   SearchIcon,
   HistoryIcon,
 } from 'lucide-react';
+import { readCurrentProject, writeCurrentProject } from '@/utils/storage';
 import './DeliveryProjectLayout.css';
 
 const DeliveryProjectLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { id: routeProjectId } = useParams();
   const [expandedMenus, setExpandedMenus] = useState<string[]>(['delivery', 'operation']);
   const [showProjectSelector, setShowProjectSelector] = useState(false);
   const [searchText, setSearchText] = useState('');
   const selectorRef = useRef<HTMLDivElement>(null);
 
   // 获取当前项目信息
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const storedProject = readCurrentProject();
+  const currentProject = {
+    id: routeProjectId || storedProject.id,
+    name: storedProject.name,
+  };
 
   // 模拟项目列表数据（实际应从API获取）
   const projectList = [
@@ -74,6 +80,21 @@ const DeliveryProjectLayout = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // 允许深层路由直接刷新：当 URL 已经带了 `:id` 时，确保本地缓存不是坏值/空值。
+  useEffect(() => {
+    if (!routeProjectId) return;
+
+    const fromMock =
+      projectList.find((p) => p.id === routeProjectId) ||
+      projectList.flatMap((p) => p.children).find((c) => c.id === routeProjectId);
+
+    writeCurrentProject({
+      id: routeProjectId,
+      name: fromMock?.name || storedProject.name,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routeProjectId]);
 
   // 菜单配置
   const menus = [
@@ -160,10 +181,7 @@ const DeliveryProjectLayout = () => {
       projectList.flatMap(p => p.children).find(c => c.id === projectId);
 
     if (project) {
-      localStorage.setItem('__global_pms_currentProject', JSON.stringify({
-        id: project.id,
-        name: project.name
-      }));
+      writeCurrentProject({ id: project.id, name: project.name });
       // 跳转到新项目的概览页
       navigate(`/delivery/projects/${project.id}/overview/dashboard`);
     }

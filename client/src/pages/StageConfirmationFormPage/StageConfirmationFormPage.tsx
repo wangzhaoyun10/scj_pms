@@ -13,6 +13,7 @@ import {
   FilterIcon,
 } from 'lucide-react';
 import Pagination from '../../components/common/Pagination/Pagination';
+import { readCurrentProject } from '@/utils/storage';
 import './StageConfirmationFormPage.css';
 
 interface StageConfirmationForm {
@@ -36,7 +37,7 @@ const StageConfirmationFormPage: React.FC = () => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const navigate = useNavigate();
 
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

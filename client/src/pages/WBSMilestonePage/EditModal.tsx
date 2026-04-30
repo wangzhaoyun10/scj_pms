@@ -81,7 +81,7 @@ const EditModal: React.FC<EditModalProps> = ({ milestone, onClose, onSave }) => 
 
             <div className="form-group">
               <label className="form-label">
-                交付物 <span className="required">*</span>
+                标的物 <span className="required">*</span>
               </label>
               <input
                 type="text"
@@ -94,7 +94,7 @@ const EditModal: React.FC<EditModalProps> = ({ milestone, onClose, onSave }) => 
             </div>
 
             <div className="form-group">
-              <label className="form-label">需要项目评审</label>
+              <label className="form-label">需要内部评审</label>
               <select
                 value={formData.has_stage_confirmation ? 'true' : 'false'}
                 onChange={(e) => handleChange('has_stage_confirmation', e.target.value === 'true')}

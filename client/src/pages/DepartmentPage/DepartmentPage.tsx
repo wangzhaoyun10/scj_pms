@@ -1,9 +1,20 @@
 /**
  * 部门管理页面（树形结构）
+ * 按照标准列表界面规范重构
  */
 
-import React, { useState, useEffect } from 'react';
-import { Building2Icon, PlusIcon, EditIcon, Trash2Icon, ChevronRightIcon } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  PlusIcon,
+  Trash2Icon,
+  SearchIcon,
+  FilterIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  ChevronRightIcon,
+  RefreshCwIcon,
+  DownloadIcon,
+} from 'lucide-react';
 import type { Department, DepartmentFormData } from '@/types/base-data.types';
 import { departmentApi, referenceDataApi } from '@/services/base-data.api';
 import { validateRequired } from '@/utils/validators';
@@ -31,6 +42,15 @@ const DepartmentPage: React.FC = () => {
     is_active: true,
   });
 
+  // 搜索和过滤状态
+  const [searchText, setSearchText] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [showFilterPanel, setShowFilterPanel] = useState(false);
+
+  // 勾选状态
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
+
   useEffect(() => {
     loadDepartments();
     loadEmployees();
@@ -42,6 +62,9 @@ const DepartmentPage: React.FC = () => {
       const response = await departmentApi.getTree();
       if (response.success && response.data) {
         setDepartments(response.data);
+        // 默认展开所有
+        const allIds = flattenDepartments(response.data).map(d => d.id);
+        setExpandedIds(allIds);
       }
     } catch (error) {
       console.error('加载部门失败:', error);
@@ -53,8 +76,6 @@ const DepartmentPage: React.FC = () => {
   const loadEmployees = async () => {
     try {
       const response = await referenceDataApi.getDepartments();
-      // 这里实际应该获取员工列表，暂时使用部门列表代替
-      // TODO: 修改为调用员工API
       if (response.success && response.data) {
         const employeeOptions: EmployeeOption[] = response.data.map(dep => ({
           id: dep.id,
@@ -66,6 +87,32 @@ const DepartmentPage: React.FC = () => {
       console.error('加载员工失败:', error);
     }
   };
+
+  // 扁平化部门树
+  const flattenDepartments = (deps: Department[]): Department[] => {
+    let result: Department[] = [];
+    deps.forEach(dep => {
+      result.push(dep);
+      if (dep.children && dep.children.length > 0) {
+        result = result.concat(flattenDepartments(dep.children));
+      }
+    });
+    return result;
+  };
+
+  // 过滤数据
+  const filteredDepartments = useMemo(() => {
+    const allDeps = flattenDepartments(departments);
+    return allDeps.filter(dep => {
+      const matchSearch = !searchText ||
+        dep.name.toLowerCase().includes(searchText.toLowerCase()) ||
+        (dep.code && dep.code.toLowerCase().includes(searchText.toLowerCase()));
+      const matchStatus = statusFilter === 'all' ||
+        (statusFilter === 'active' && dep.is_active) ||
+        (statusFilter === 'inactive' && !dep.is_active);
+      return matchSearch && matchStatus;
+    });
+  }, [departments, searchText, statusFilter]);
 
   const handleAdd = () => {
     setEditingDepartment(null);
@@ -95,33 +142,35 @@ const DepartmentPage: React.FC = () => {
     setShowModal(true);
   };
 
-  const handleDelete = async (department: Department) => {
-    if (!window.confirm(`确定要删除"${department.name}"吗?`)) {
+  // 批量删除
+  const handleBatchDelete = async () => {
+    if (selectedIds.length === 0) {
+      alert('请先选择要删除的部门');
+      return;
+    }
+    if (!window.confirm(`确定要删除选中的 ${selectedIds.length} 个部门吗？`)) {
       return;
     }
     try {
-      const response = await departmentApi.delete(department.id);
-      if (response.success) {
-        loadDepartments();
-      } else {
-        alert(response.error || '删除失败');
+      for (const id of selectedIds) {
+        await departmentApi.delete(id);
       }
+      loadDepartments();
+      setSelectedIds([]);
     } catch (error) {
-      console.error('删除失败:', error);
-      alert('删除失败，请稍后重试');
+      console.error('批量删除失败:', error);
+      alert('批量删除失败，请重试');
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 表单验证
     if (!validateRequired(formData.name)) {
       alert('请填写部门名称');
       return;
     }
 
-    // 循环引用检测
     if (editingDepartment && formData.parent_id === editingDepartment.id) {
       alert('不能将父部门设置为自己');
       return;
@@ -132,7 +181,6 @@ const DepartmentPage: React.FC = () => {
       if (editingDepartment) {
         response = await departmentApi.update(editingDepartment.id, formData);
       } else {
-        // 新增 - 使用统一ID生成工具
         response = await departmentApi.create({
           ...formData,
           id: IDGenerators.department(),
@@ -157,20 +205,7 @@ const DepartmentPage: React.FC = () => {
       { value: '', label: '顶级部门' },
     ];
 
-    const flattenDepartments = (deps: Department[]): Department[] => {
-      let result: Department[] = [];
-      deps.forEach(dep => {
-        result.push(dep);
-        if (dep.children && dep.children.length > 0) {
-          result = result.concat(flattenDepartments(dep.children));
-        }
-      });
-      return result;
-    };
-
     const allDepartments = flattenDepartments(departments);
-
-    // 排除当前编辑的部门及其子部门（防止循环引用）
     const filterDepartments = editingDepartment
       ? allDepartments.filter(dep => dep.id !== editingDepartment.id)
       : allDepartments;
@@ -182,64 +217,206 @@ const DepartmentPage: React.FC = () => {
     return options;
   };
 
+  // 勾选处理
+  const handleSelectAll = () => {
+    if (selectedIds.length === filteredDepartments.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(filteredDepartments.map(d => d.id));
+    }
+  };
+
+  const handleSelect = (id: string) => {
+    setSelectedIds(prev =>
+      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+    );
+  };
+
+  // 展开/折叠
+  const toggleExpand = (id: string) => {
+    setExpandedIds(prev =>
+      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+    );
+  };
+
+  const isAllSelected = filteredDepartments.length > 0 && selectedIds.length === filteredDepartments.length;
+  const isPartialSelected = selectedIds.length > 0 && selectedIds.length < filteredDepartments.length;
+
+  // 重置过滤
+  const handleResetFilter = () => {
+    setSearchText('');
+    setStatusFilter('all');
+  };
+
   // 渲染树形结构
   const renderTree = (deps: Department[], level: number = 0) => {
-    return deps.map((dept) => (
-      <div key={dept.id} className="tree-item">
-        <div className="tree-row" style={{ paddingLeft: `${level * 20 + 20}px` }}>
-          <div className="tree-info">
-            {dept.children && dept.children.length > 0 && (
-              <ChevronRightIcon className="w-4 h-4 tree-icon" />
-            )}
-            <span className="tree-name">{dept.name}</span>
-            <span className="tree-code">{dept.code || '-'}</span>
-            {dept.manager_name && (
-              <span className="tree-manager">负责人: {dept.manager_name}</span>
-            )}
-            <span className={`status-badge ${dept.is_active ? 'active' : 'inactive'}`}>
-              {dept.is_active ? '启用' : '禁用'}
-            </span>
+    return deps.map((dept) => {
+      const isSelected = selectedIds.includes(dept.id);
+      const isExpanded = expandedIds.includes(dept.id);
+      const hasChildren = dept.children && dept.children.length > 0;
+
+      return (
+        <div key={dept.id} className="tree-item">
+          <div
+            className={`tree-row ${isSelected ? 'selected' : ''}`}
+            style={{ paddingLeft: `${level * 24 + 16}px` }}
+          >
+            <div className="tree-checkbox">
+              <input
+                type="checkbox"
+                checked={isSelected}
+                onChange={() => handleSelect(dept.id)}
+                className="checkbox"
+              />
+            </div>
+            <div className="tree-expand">
+              {hasChildren && (
+                <button className="expand-btn" onClick={() => toggleExpand(dept.id)}>
+                  <ChevronRightIcon className={`w-4 h-4 ${isExpanded ? 'rotated' : ''}`} />
+                </button>
+              )}
+            </div>
+            <div className="tree-content">
+              <span
+                className="code-link"
+                onClick={() => handleEdit(dept)}
+              >
+                {dept.code || '-'}
+              </span>
+              <span className="tree-name">{dept.name}</span>
+              {dept.manager_name && (
+                <span className="tree-manager">{dept.manager_name}</span>
+              )}
+            </div>
+            <div className="tree-status">
+              <span className={`status-badge ${dept.is_active ? 'active' : 'inactive'}`}>
+                {dept.is_active ? '启用' : '禁用'}
+              </span>
+            </div>
           </div>
-          <div className="tree-actions">
-            <button className="btn-icon" onClick={() => handleEdit(dept)} title="编辑">
-              <EditIcon className="w-4 h-4" />
-            </button>
-            <button className="btn-icon btn-danger" onClick={() => handleDelete(dept)} title="删除">
-              <Trash2Icon className="w-4 h-4" />
-            </button>
-          </div>
+          {hasChildren && isExpanded && (
+            <div className="tree-children">
+              {renderTree(dept.children!, level + 1)}
+            </div>
+          )}
         </div>
-        {dept.children && dept.children.length > 0 && (
-          <div className="tree-children">
-            {renderTree(dept.children, level + 1)}
-          </div>
-        )}
-      </div>
-    ));
+      );
+    });
   };
 
   return (
-    <div className="department-page base-data-page">
-      {/* 页面头部 */}
-      <div className="page-header">
-        <div className="header-left">
-          <Building2Icon className="w-5 h-5" />
-          <h2>部门管理</h2>
+    <div className="department-page">
+      {/* 工具栏 */}
+      <div className="toolbar">
+        <div className="toolbar-left">
+          <button className="action-button" onClick={loadDepartments}>
+            <RefreshCwIcon className="w-4 h-4" />
+            <span>刷新</span>
+          </button>
+          <button className="action-button">
+            <DownloadIcon className="w-4 h-4" />
+            <span>导出</span>
+          </button>
+          <button className="btn-primary" onClick={handleAdd}>
+            <PlusIcon className="w-4 h-4" />
+            <span>新增</span>
+          </button>
+          {selectedIds.length > 0 && (
+            <button className="action-button" onClick={handleBatchDelete}>
+              <Trash2Icon className="w-4 h-4" />
+              <span>删除 ({selectedIds.length})</span>
+            </button>
+          )}
         </div>
-        <button className="btn-primary" onClick={handleAdd}>
-          <PlusIcon className="w-4 h-4" />
-          新增部门
-        </button>
+        <div className="toolbar-right">
+          <div className="search-box">
+            <SearchIcon className="w-4 h-4" />
+            <input
+              type="text"
+              placeholder="搜索部门名称或编码..."
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+            />
+          </div>
+          <button
+            className={`filter-toggle-btn ${showFilterPanel ? 'active' : ''}`}
+            onClick={() => setShowFilterPanel(!showFilterPanel)}
+          >
+            <FilterIcon className="w-4 h-4" />
+            <span>过滤</span>
+            {showFilterPanel ? <ChevronUpIcon className="w-3 h-3" /> : <ChevronDownIcon className="w-3 h-3" />}
+          </button>
+        </div>
       </div>
 
-      {/* 页面内容 */}
-      <div className="page-content">
+      {/* 过滤面板 */}
+      {showFilterPanel && (
+        <div className="filter-panel">
+          <div className="filter-row">
+            <div className="filter-item">
+              <label>状态</label>
+              <select
+                className="filter-select"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              >
+                <option value="all">全部</option>
+                <option value="active">启用</option>
+                <option value="inactive">禁用</option>
+              </select>
+            </div>
+          </div>
+          <div className="filter-actions">
+            <button className="filter-btn-secondary" onClick={handleResetFilter}>重置</button>
+          </div>
+        </div>
+      )}
+
+      {/* 数据卡片 */}
+      <div className="data-card">
         {loading ? (
           <div className="loading">加载中...</div>
         ) : (
-          <div className="department-tree">
-            {renderTree(departments)}
-          </div>
+          <>
+            <div className="card-header">
+              <span className="data-count">
+                {selectedIds.length > 0 ? (
+                  <>已选<span className="count-selected">{selectedIds.length}</span>条，共{filteredDepartments.length}条</>
+                ) : (
+                  <>共{filteredDepartments.length}条</>
+                )}
+              </span>
+            </div>
+            <div className="tree-wrapper">
+              <div className="tree-header">
+                <div className="tree-header-row">
+                  <div className="col-checkbox">
+                    <input
+                      type="checkbox"
+                      checked={isAllSelected}
+                      ref={input => {
+                        if (input) input.indeterminate = isPartialSelected;
+                      }}
+                      onChange={handleSelectAll}
+                      className="checkbox"
+                    />
+                  </div>
+                  <div className="col-expand"></div>
+                  <div className="col-code">编码</div>
+                  <div className="col-name">部门名称</div>
+                  <div className="col-manager">负责人</div>
+                  <div className="col-status">状态</div>
+                </div>
+              </div>
+              <div className="tree-body">
+                {filteredDepartments.length === 0 ? (
+                  <div className="empty-data">暂无数据</div>
+                ) : (
+                  renderTree(departments)
+                )}
+              </div>
+            </div>
+          </>
         )}
       </div>
 
@@ -297,14 +474,26 @@ const DepartmentPage: React.FC = () => {
                     ))}
                   </select>
                 </div>
-                <div className="form-group">
-                  <label>排序号</label>
-                  <input
-                    type="number"
-                    value={formData.sort_order}
-                    onChange={(e) => setFormData({ ...formData, sort_order: Number(e.target.value) })}
-                    placeholder="请输入排序号"
-                  />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>排序号</label>
+                    <input
+                      type="number"
+                      value={formData.sort_order}
+                      onChange={(e) => setFormData({ ...formData, sort_order: Number(e.target.value) })}
+                      placeholder="请输入排序号"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="checkbox-label">
+                      <input
+                        type="checkbox"
+                        checked={formData.is_active}
+                        onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
+                      />
+                      启用
+                    </label>
+                  </div>
                 </div>
                 <div className="form-group">
                   <label>描述</label>
@@ -314,16 +503,6 @@ const DepartmentPage: React.FC = () => {
                     rows={3}
                     placeholder="请输入描述"
                   />
-                </div>
-                <div className="form-group">
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={formData.is_active}
-                      onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
-                    />
-                    启用
-                  </label>
                 </div>
               </div>
               <div className="modal-footer">

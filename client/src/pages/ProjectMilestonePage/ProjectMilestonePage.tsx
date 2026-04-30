@@ -15,6 +15,7 @@ import {
   FileTextIcon,
   CheckCircleIcon,
 } from 'lucide-react';
+import { readCurrentProject } from '@/utils/storage';
 import './ProjectMilestonePage.css';
 
 interface Milestone {
@@ -40,7 +41,7 @@ const ProjectMilestonePage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   // 获取当前项目ID
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

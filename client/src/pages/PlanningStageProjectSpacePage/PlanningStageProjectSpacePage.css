@@ -456,6 +456,790 @@
   font-weight: 500;
 }
 
+.planning-stage-kd-toolbar {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.planning-stage-kd-toolbar-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.planning-stage-kd-toolbar-btn,
+.planning-stage-kd-toolbar-caret {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #5d82e8;
+  background: #4f7fe5;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.planning-stage-kd-toolbar-btn {
+  min-width: 78px;
+  padding: 0 13px;
+  border-radius: 4px;
+}
+
+.planning-stage-kd-toolbar-item.has-menu .planning-stage-kd-toolbar-btn {
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.planning-stage-kd-toolbar-caret {
+  width: 26px;
+  padding: 0;
+  border-left-color: rgba(255, 255, 255, 0.45);
+  border-radius: 0 4px 4px 0;
+}
+
+.planning-stage-kd-toolbar-btn:hover,
+.planning-stage-kd-toolbar-caret:hover,
+.planning-stage-kd-toolbar-item.has-menu:hover .planning-stage-kd-toolbar-btn,
+.planning-stage-kd-toolbar-item.has-menu:hover .planning-stage-kd-toolbar-caret {
+  border-color: #3f6edc;
+  background: #3f6edc;
+  color: #fff;
+}
+
+.planning-stage-kd-toolbar-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  min-width: 104px;
+  display: none;
+  padding: 4px;
+  border: 1px solid #d9dce3;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
+}
+
+.planning-stage-kd-toolbar-item.has-menu:hover .planning-stage-kd-toolbar-menu,
+.planning-stage-kd-toolbar-item.has-menu:focus-within .planning-stage-kd-toolbar-menu {
+  display: block;
+}
+
+.planning-stage-kd-toolbar-menu button {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 3px;
+  color: #344054;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.planning-stage-kd-toolbar-menu button:hover {
+  background: #eef4ff;
+  color: #1f5eff;
+}
+
+.planning-stage-kd-tabs {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #d9dce3;
+}
+
+.planning-stage-kd-tabs button {
+  height: 36px;
+  min-width: 96px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.planning-stage-kd-tabs button.active {
+  border-color: #d9dce3;
+  background: #fff;
+  color: #1f5eff;
+}
+
+.planning-stage-bid-section {
+  margin-bottom: 18px;
+}
+
+.planning-stage-bid-section-title {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #101828;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.planning-stage-bid-section-title svg {
+  color: #667085;
+}
+
+.planning-stage-bid-section-toggle {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #101828;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.planning-stage-bid-section-toggle svg {
+  color: #667085;
+  transition: transform 0.2s ease;
+}
+
+.planning-stage-bid-section-toggle svg.collapsed {
+  transform: rotate(-90deg);
+}
+
+.planning-stage-bid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 4px;
+}
+
+.planning-stage-bid-field {
+  min-height: 34px;
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.planning-stage-bid-field.wide,
+.planning-stage-bid-field.editor {
+  grid-column: 1 / -1;
+}
+
+.planning-stage-bid-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+  background: #f5f5f5;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.planning-stage-bid-label.required::before {
+  content: "*";
+  margin-right: 4px;
+  color: #f04438;
+}
+
+.planning-stage-bid-label.required {
+  color: #667085;
+}
+
+.planning-stage-bid-value {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 1px solid #d9dce3;
+  color: #101828;
+  font-size: 14px;
+  line-height: 1.55;
+  background: #fff;
+}
+
+.planning-stage-bid-value.input,
+.planning-stage-bid-value.select,
+.planning-stage-bid-value.date,
+.planning-stage-bid-value.person {
+  padding: 3px 10px;
+}
+
+.planning-stage-bid-control {
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  border: 1px solid #d9dce3;
+  border-radius: 3px;
+  background: #fff;
+  color: #101828;
+}
+
+.planning-stage-bid-control svg {
+  color: #667085;
+  flex: none;
+}
+
+.planning-stage-bid-radio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.planning-stage-bid-radio span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #344054;
+  font-size: 14px;
+}
+
+.planning-stage-bid-radio i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #c6cad2;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.planning-stage-bid-radio span.checked i {
+  border: 4px solid #4f7fe5;
+}
+
+.planning-stage-bid-link {
+  color: #1f5eff;
+  font-weight: 500;
+}
+
+.planning-stage-bid-value.editor {
+  padding: 0 0 0 12px;
+  border-bottom: 0;
+}
+
+.planning-stage-bid-editor {
+  width: 100%;
+  min-height: 240px;
+  border: 1px solid #d9dce3;
+  background: #fff;
+}
+
+.planning-stage-bid-editor-toolbar {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 0 12px;
+  border-bottom: 1px solid #d9dce3;
+  color: #344054;
+  font-size: 14px;
+}
+
+.planning-stage-bid-editor-body {
+  min-height: 198px;
+  padding: 18px 12px;
+  color: #667085;
+  font-size: 14px;
+}
+
+.planning-stage-bid-estimate-section {
+  margin-bottom: 18px;
+}
+
+.planning-stage-bid-estimate-empty {
+  min-height: 120px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.planning-stage-bid-estimate-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #c7ced8;
+  background: #fff;
+  font-size: 13px;
+}
+
+.planning-stage-bid-estimate-table th,
+.planning-stage-bid-estimate-table td {
+  min-height: 32px;
+  padding: 7px 9px;
+  border-right: 1px solid #c7ced8;
+  border-bottom: 1px solid #c7ced8;
+  color: #101828;
+  line-height: 1.45;
+  vertical-align: top;
+}
+
+.planning-stage-bid-estimate-table th {
+  background: #edf3fb;
+  color: #344054;
+  font-weight: 600;
+  text-align: center;
+}
+
+.planning-stage-bid-estimate-table th:nth-child(1),
+.planning-stage-bid-estimate-table td:nth-child(1) {
+  width: 72px;
+  text-align: center;
+}
+
+.planning-stage-bid-estimate-table th:nth-child(2),
+.planning-stage-bid-estimate-table td:nth-child(2) {
+  width: 250px;
+}
+
+.planning-stage-bid-estimate-table th:nth-child(3),
+.planning-stage-bid-estimate-table td:nth-child(3) {
+  width: 150px;
+  text-align: right;
+}
+
+.planning-stage-bid-estimate-table td.amount {
+  background: #dcebf8;
+}
+
+.planning-stage-bid-estimate-table tr.group td {
+  background: #f6f8fb;
+  font-weight: 600;
+}
+
+.planning-stage-bid-estimate-table tr.group td.amount {
+  background: #dcebf8;
+}
+
+.planning-stage-bid-plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #d9dce3;
+  background: #fff;
+  font-size: 13px;
+}
+
+.planning-stage-bid-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.planning-stage-bid-table-actions button {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #d9dce3;
+  border-radius: 4px;
+  background: #fff;
+  color: #344054;
+  font-size: 14px;
+}
+
+.planning-stage-bid-table-actions button:hover {
+  border-color: #1f5eff;
+  color: #1f5eff;
+  background: #f6f9ff;
+}
+
+.planning-stage-bid-plan-table caption {
+  caption-side: top;
+  padding: 4px 0 6px;
+  color: #101828;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.planning-stage-bid-plan-table th,
+.planning-stage-bid-plan-table td {
+  height: 34px;
+  padding: 5px 10px;
+  border-right: 1px solid #eef0f4;
+  border-bottom: 1px solid #eef0f4;
+  color: #101828;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.planning-stage-bid-plan-table th {
+  background: #edf3fb;
+  color: #344054;
+  font-weight: 600;
+}
+
+.planning-stage-bid-plan-table th:nth-child(1),
+.planning-stage-bid-plan-table td:nth-child(1) {
+  width: 82px;
+}
+
+.planning-stage-bid-plan-table th:nth-child(2),
+.planning-stage-bid-plan-table td:nth-child(2) {
+  min-width: 260px;
+}
+
+.planning-stage-bid-plan-table td.editable {
+  background: #fff;
+}
+
+.planning-stage-bid-plan-table td.amount {
+  background: #f8fafc;
+  text-align: right;
+}
+
+.planning-stage-bid-plan-table tr.total td {
+  height: 36px;
+  background: #f6f8fb;
+  font-weight: 600;
+}
+
+.planning-stage-bid-purchase-wrap {
+  overflow-x: auto;
+}
+
+.planning-stage-bid-purchase-table {
+  width: 100%;
+  min-width: 1560px;
+  border-collapse: collapse;
+  border: 1px solid #d9dce3;
+  background: #fff;
+  font-size: 13px;
+}
+
+.planning-stage-bid-purchase-table caption {
+  caption-side: top;
+  padding: 4px 0 6px;
+  color: #101828;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.planning-stage-bid-purchase-table th,
+.planning-stage-bid-purchase-table td {
+  min-height: 34px;
+  padding: 6px 8px;
+  border-right: 1px solid #eef0f4;
+  border-bottom: 1px solid #eef0f4;
+  color: #101828;
+  line-height: 1.45;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.planning-stage-bid-purchase-table th {
+  background: #edf3fb;
+  color: #344054;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.planning-stage-bid-purchase-table td:nth-child(3),
+.planning-stage-bid-purchase-table td:nth-child(4),
+.planning-stage-bid-purchase-table td:nth-child(9),
+.planning-stage-bid-purchase-table td:nth-child(10),
+.planning-stage-bid-purchase-table td:nth-child(12),
+.planning-stage-bid-purchase-table td:nth-child(13) {
+  text-align: left;
+}
+
+.planning-stage-bid-purchase-table td.editable {
+  background: #fff;
+}
+
+.planning-stage-bid-cell-select {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  border: 1px solid #d9dce3;
+  border-radius: 3px;
+  background: #fff;
+  color: #101828;
+}
+
+.planning-stage-bid-cell-select select {
+  width: 100%;
+  height: 100%;
+  padding: 0 28px 0 8px;
+  border: 0;
+  background: transparent;
+  color: #101828;
+  font-size: 13px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.planning-stage-bid-cell-select svg {
+  position: absolute;
+  right: 8px;
+  color: #667085;
+  flex: none;
+  pointer-events: none;
+}
+
+.planning-stage-bid-purchase-table td.amount {
+  background: #f8fafc;
+  text-align: right;
+}
+
+.planning-stage-bid-purchase-table tr.total td {
+  height: 36px;
+  background: #f6f8fb;
+  font-weight: 600;
+}
+
+.planning-stage-kd-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.planning-stage-kd-title {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-bottom: 1px solid #eef0f4;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.planning-stage-kd-title-button {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-bottom: 1px solid #eef0f4;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.planning-stage-kd-title-button svg {
+  color: #667085;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.planning-stage-kd-title-button svg.collapsed {
+  transform: rotate(-90deg);
+}
+
+.planning-stage-kd-title-text {
+  min-width: 0;
+}
+
+.planning-stage-kd-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.planning-stage-kd-title-row .planning-stage-kd-title-button {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+.planning-stage-kd-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.planning-stage-kd-fields {
+  padding: 10px 12px 4px;
+}
+
+.planning-stage-kd-fields-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.planning-stage-kd-field {
+  min-height: 34px;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: stretch;
+  margin-bottom: 4px;
+}
+
+.planning-stage-kd-field span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+  background: #f5f5f5;
+  color: #667085;
+  font-size: 13px;
+  text-align: right;
+}
+
+.planning-stage-kd-field span.required::before {
+  content: "*";
+  margin-right: 4px;
+  color: #f04438;
+}
+
+.planning-stage-kd-field strong {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 1px solid #d9dce3;
+  color: #101828;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.planning-stage-kd-link {
+  padding: 0;
+  color: #1f5eff;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+}
+
+.planning-stage-kd-link:hover {
+  text-decoration: underline;
+}
+
+.planning-stage-kd-long-fields {
+  padding: 0 12px 12px;
+}
+
+.planning-stage-kd-long-fields-top {
+  padding-top: 10px;
+}
+
+.planning-stage-kd-field.wide {
+  grid-template-columns: 160px minmax(0, 1fr);
+}
+
+.planning-stage-kd-field.wide strong {
+  min-height: 68px;
+  align-items: flex-start;
+  padding-top: 9px;
+  border: 1px solid #d9dce3;
+  background: #fff;
+  white-space: normal;
+}
+
+.planning-stage-budget-table-wrap {
+  padding: 4px 12px 12px;
+  overflow: auto;
+}
+
+.planning-stage-budget-table {
+  width: 100%;
+  min-width: 1120px;
+  border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+
+.planning-stage-budget-table th,
+.planning-stage-budget-table td {
+  height: 38px;
+  padding: 0 10px;
+  border-bottom: 1px solid #eef0f4;
+  border-right: 1px solid #eef0f4;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.planning-stage-budget-table th {
+  background: #f5f5f5;
+  color: #344054;
+  font-weight: 600;
+}
+
+.planning-stage-budget-table td {
+  color: #101828;
+}
+
+.planning-stage-estimate-table th:nth-child(1),
+.planning-stage-estimate-table td:nth-child(1) {
+  width: 74px;
+}
+
+.planning-stage-estimate-table th:nth-child(2),
+.planning-stage-estimate-table td:nth-child(2) {
+  width: 260px;
+}
+
+.planning-stage-estimate-table th:nth-child(3),
+.planning-stage-estimate-table td:nth-child(3) {
+  width: 150px;
+  text-align: right;
+}
+
+.planning-stage-estimate-table th:nth-child(4),
+.planning-stage-estimate-table td:nth-child(4) {
+  min-width: 520px;
+  white-space: normal;
+  line-height: 1.55;
+}
+
+.planning-stage-amount-cell.manual {
+  background: #fff;
+}
+
+.planning-stage-amount-cell.system {
+  background: #dcebf8;
+}
+
+.planning-stage-team-table th:nth-child(6),
+.planning-stage-team-table td:nth-child(6) {
+  min-width: 260px;
+  white-space: normal;
+}
+
+.planning-stage-tracking-table {
+  min-width: 1180px;
+}
+
+.planning-stage-tracking-table th,
+.planning-stage-tracking-table td {
+  text-align: center;
+}
+
+.planning-stage-tracking-table th:nth-child(8),
+.planning-stage-tracking-table td:nth-child(8) {
+  min-width: 220px;
+  white-space: normal;
+}
+
+.planning-stage-total-row td {
+  background: #fff;
+  font-weight: 600;
+}
+
 .planning-stage-space-table {
   width: 100%;
   min-width: 860px;
@@ -487,6 +1271,7 @@
   .planning-stage-info-grid,
   .planning-stage-element-grid,
   .planning-stage-form-grid,
+  .planning-stage-kd-fields-two,
   .planning-stage-two-column,
   .planning-stage-ability-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -14,6 +14,7 @@ import {
   LayersIcon,
 } from 'lucide-react';
 import Pagination from '../../components/common/Pagination/Pagination';
+import { readCurrentProject } from '@/utils/storage';
 import './CollectionPlanPage.css';
 
 interface CollectionPlan {
@@ -37,7 +38,7 @@ const CollectionPlanPage: React.FC = () => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const navigate = useNavigate();
 
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

@@ -15,6 +15,7 @@ import {
   DownloadIcon,
   PlusIcon,
 } from 'lucide-react';
+import { readCurrentProject } from '@/utils/storage';
 import './ProductionSetupFormPage.css';
 
 interface ProductionSetupForm {
@@ -36,7 +37,7 @@ const ProductionSetupFormPage: React.FC = () => {
   const navigate = useNavigate();
 
   // 获取当前项目ID
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

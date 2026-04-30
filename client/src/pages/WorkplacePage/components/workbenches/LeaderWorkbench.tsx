@@ -19,7 +19,7 @@ const LeaderWorkbench: React.FC = () => {
     <div className="leader-workbench">
       {/* 欢迎语 */}
       <div className="page-header">
-        <h1 className="page-title">Hello，林木平总经理！</h1>
+        <h1 className="page-title">Hello，黎木平总经理！</h1>
       </div>
 
       {/* 我的待办 */}

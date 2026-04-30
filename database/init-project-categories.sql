@@ -105,17 +105,20 @@ CREATE INDEX IF NOT EXISTS idx_project_categories_status ON project_categories(s
 TRUNCATE TABLE project_categories CASCADE;
 
 -- 插入项目分类预设数据
--- 综合咨询大类及其子类
+-- 综合咨询大类及其子类（工程设计已提升为独立大类）
 INSERT INTO project_categories (id, code, name, parent_id, status, description, sort_order) VALUES
 ('1', 'CONSULT', '综合咨询', NULL, 'active', '综合咨询服务类项目', 1),
 ('2', 'CONSULT-PLAN', '规划类', '1', 'active', '规划类项目', 1),
-('3', 'CONSULT-DESIGN', '设计类', '1', 'active', '设计类项目', 2),
-('4', 'CONSULT-FULL', '全过程咨询类', '1', 'active', '全过程咨询类项目', 3),
-('5', 'CONSULT-DIGITAL', '数字化咨询类', '1', 'active', '数字化咨询类项目', 4);
+('4', 'CONSULT-FULL', '全过程咨询类', '1', 'active', '全过程咨询类项目', 2),
+('5', 'CONSULT-DIGITAL', '数字化咨询类', '1', 'active', '数字化咨询类项目', 3);
+
+-- 工程设计大类（从综合咨询子类提升为独立大类，排第二）
+INSERT INTO project_categories (id, code, name, parent_id, status, description, sort_order) VALUES
+('3', 'DESIGN', '工程设计', NULL, 'active', '工程设计类项目', 2);
 
 -- 智慧基建大类及其子类
 INSERT INTO project_categories (id, code, name, parent_id, status, description, sort_order) VALUES
-('6', 'INFRA', '智慧基建', NULL, 'active', '智慧基建类项目', 2),
+('6', 'INFRA', '智慧基建', NULL, 'active', '智慧基建类项目', 3),
 ('7', 'INFRA-SOFT', '软件开发类', '6', 'active', '软件开发类项目', 1),
 ('8', 'INFRA-ENG', '工程类', '6', 'active', '工程类项目', 2),
 ('9', 'INFRA-GOODS', '货物类', '6', 'active', '货物类项目', 3),
@@ -123,7 +126,7 @@ INSERT INTO project_categories (id, code, name, parent_id, status, description, 
 
 -- 科研研发大类及其子类
 INSERT INTO project_categories (id, code, name, parent_id, status, description, sort_order) VALUES
-('11', 'RD', '科研研发', NULL, 'active', '科研研发类项目', 3),
+('11', 'RD', '科研研发', NULL, 'active', '科研研发类项目', 4),
 ('12', 'RD-SCI', '科研类', '11', 'active', '科研类项目', 1),
 ('13', 'RD-DEV', '研发类', '11', 'active', '研发类项目', 2),
 ('14', 'RD-INT', '内部项目', '11', 'active', '内部项目', 3);

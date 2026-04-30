@@ -13,6 +13,7 @@ import {
   FileTextIcon,
 } from 'lucide-react';
 import Pagination from '../../components/common/Pagination/Pagination';
+import { readCurrentProject } from '@/utils/storage';
 import './ProjectDocumentPage.css';
 
 interface Document {
@@ -35,7 +36,7 @@ const ProjectDocumentPage: React.FC = () => {
   const [pageSize, setPageSize] = useState(20);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const currentProject = JSON.parse(localStorage.getItem('__global_pms_currentProject') || '{}');
+  const currentProject = readCurrentProject();
   const projectId = currentProject.id || 'proj-001';
 
   useEffect(() => {

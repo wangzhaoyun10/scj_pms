@@ -135,21 +135,6 @@ const TimesheetApprovalPage: React.FC = () => {
     setRejectReason('');
   };
 
-  // 单条审批
-  const handleApprove = (id: string) => {
-    console.log('审批通过', id);
-    setEntries(prev => prev.map(e =>
-      e.id === id ? { ...e, status: 'approved' as const } : e
-    ));
-  };
-
-  const handleReject = (id: string) => {
-    console.log('驳回', id);
-    setEntries(prev => prev.map(e =>
-      e.id === id ? { ...e, status: 'rejected' as const } : e
-    ));
-  };
-
   const selectableIds = paginatedData.filter(e => e.status === 'pending').map(e => e.id);
   const isAllSelected = selectableIds.length > 0 && selectedIds.length === selectableIds.length;
   const isPartialSelected = selectedIds.length > 0 && selectedIds.length < selectableIds.length;
@@ -301,18 +286,10 @@ const TimesheetApprovalPage: React.FC = () => {
                       </span>
                     </td>
                     <td>
-                      {entry.status === 'pending' ? (
-                        <div className="row-actions">
-                          <button className="row-btn primary" onClick={() => handleApprove(entry.id)}>
-                            通过
-                          </button>
-                          <button className="row-btn danger" onClick={() => handleReject(entry.id)}>
-                            驳回
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="no-action">-</span>
-                      )}
+                      <div className="standard-list-actions">
+                        <button className="standard-list-link-btn">查看</button>
+                        <button className="standard-list-link-btn standard-list-more">更多</button>
+                      </div>
                     </td>
                   </tr>
                 );

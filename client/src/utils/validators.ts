@@ -62,7 +62,7 @@ export const validateBatchMilestones = (milestones: WBSMilestoneFormData[]): { v
     }
 
     if (!validateRequired(m.deliverable)) {
-      errors.push(`第${i + 1}行: 交付物不能为空`);
+      errors.push(`第${i + 1}行: 标的物不能为空`);
     }
 
     if (!validatePositiveInteger(m.sort_order)) {

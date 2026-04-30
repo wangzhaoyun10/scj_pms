@@ -14,6 +14,7 @@ export interface TreeNode {
 }
 
 // 项目分类树状数据 - 根据数据库预设
+// 工程设计已从综合咨询子类提升为独立大类，排第二
 export const projectCategoryTreeData: TreeNode[] = [
   {
     id: '1',
@@ -22,10 +23,15 @@ export const projectCategoryTreeData: TreeNode[] = [
     type: 'folder',
     children: [
       { id: '2', name: '规划类', icon: FileIcon, type: 'file' },
-      { id: '3', name: '设计类', icon: FileIcon, type: 'file' },
       { id: '4', name: '全过程咨询类', icon: FileIcon, type: 'file' },
       { id: '5', name: '数字化咨询类', icon: FileIcon, type: 'file' },
     ],
+  },
+  {
+    id: '3',
+    name: '工程设计',
+    icon: FolderIcon,
+    type: 'folder',
   },
   {
     id: '6',
@@ -211,7 +217,7 @@ export const costItemTreeData: TreeNode[] = [
   },
 ];
 
-// 员工级别树状数据
+// 工时成本树状数据
 export const employeeLevelTreeData: TreeNode[] = [
   {
     id: 'level-1',
