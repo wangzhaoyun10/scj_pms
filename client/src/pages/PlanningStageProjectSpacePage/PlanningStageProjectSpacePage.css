@@ -264,6 +264,160 @@
   font-style: normal;
 }
 
+.planning-stage-dashboard-panel {
+  overflow: visible;
+}
+
+.planning-stage-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  gap: 12px;
+  padding: 14px;
+  background: #f7f9fc;
+}
+
+.planning-stage-dashboard-main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.planning-stage-dashboard-metric,
+.planning-stage-dashboard-block {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.planning-stage-dashboard-metric {
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-left-width: 4px;
+}
+
+.planning-stage-dashboard-metric.accent-blue {
+  border-left-color: #2563eb;
+}
+
+.planning-stage-dashboard-metric.accent-green {
+  border-left-color: #16a34a;
+}
+
+.planning-stage-dashboard-metric.accent-amber {
+  border-left-color: #f59e0b;
+}
+
+.planning-stage-dashboard-metric span,
+.planning-stage-dashboard-block-title span {
+  color: #667085;
+  font-size: 13px;
+}
+
+.planning-stage-dashboard-metric strong {
+  color: #101828;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.planning-stage-dashboard-metric em,
+.planning-stage-dashboard-block p {
+  margin: 0;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.6;
+  font-style: normal;
+}
+
+.planning-stage-dashboard-side {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.planning-stage-dashboard-block {
+  padding: 14px;
+}
+
+.planning-stage-dashboard-block-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.planning-stage-dashboard-block-title strong {
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.planning-stage-progress-line {
+  height: 8px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.planning-stage-progress-line span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: #2563eb;
+}
+
+.planning-stage-owner-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.planning-stage-owner-list span,
+.planning-stage-task-strip span,
+.planning-stage-action-timeline span {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #f9fafb;
+  color: #475467;
+  font-size: 12px;
+}
+
+.planning-stage-owner-list strong {
+  margin-left: 6px;
+  color: #101828;
+}
+
+.planning-stage-dashboard-wide {
+  min-height: 88px;
+}
+
+.planning-stage-task-strip,
+.planning-stage-action-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.planning-stage-task-strip span {
+  border-color: #fed7aa;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.planning-stage-action-timeline span {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
 .planning-stage-two-column {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -271,6 +425,7 @@
 }
 
 .planning-stage-gate {
+  display: none;
   padding: 14px;
 }
 
@@ -330,32 +485,6 @@
   color: #667085;
   font-size: 13px;
   line-height: 1.5;
-}
-
-.planning-stage-workflow-line {
-  display: flex;
-  gap: 8px;
-  padding: 14px;
-  flex-wrap: wrap;
-}
-
-.planning-stage-workflow-line span {
-  min-width: 104px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #d9dce3;
-  border-radius: 4px;
-  background: #fff;
-  color: #344054;
-  font-size: 13px;
-}
-
-.planning-stage-workflow-line span.done {
-  border-color: #1f5eff;
-  background: #eef4ff;
-  color: #1f5eff;
 }
 
 .planning-stage-element-grid {
@@ -751,10 +880,14 @@
 }
 
 .planning-stage-bid-editor-body {
-  min-height: 198px;
+  min-height: 238px;
   padding: 18px 12px;
   color: #667085;
   font-size: 14px;
+}
+
+.planning-stage-bid-editor-toolbar + .planning-stage-bid-editor-body {
+  min-height: 200px;
 }
 
 .planning-stage-bid-estimate-section {
@@ -821,6 +954,41 @@
 
 .planning-stage-bid-estimate-table tr.group td.amount {
   background: #dcebf8;
+}
+
+.planning-stage-bid-profit-table {
+  min-width: 900px;
+}
+
+.planning-stage-bid-profit-table th {
+  background: #fff;
+  color: #1f2937;
+}
+
+.planning-stage-bid-profit-table thead tr:first-child th:nth-child(n + 3),
+.planning-stage-bid-profit-table thead tr:nth-child(2) th {
+  background: #dcebf8;
+}
+
+.planning-stage-bid-profit-table th:nth-child(1),
+.planning-stage-bid-profit-table td:nth-child(1) {
+  width: 72px;
+  text-align: center;
+}
+
+.planning-stage-bid-profit-table th:nth-child(2),
+.planning-stage-bid-profit-table td:nth-child(2) {
+  width: 220px;
+}
+
+.planning-stage-bid-profit-table th:nth-child(n + 3),
+.planning-stage-bid-profit-table td:nth-child(n + 3) {
+  width: 130px;
+  text-align: right;
+}
+
+.planning-stage-bid-profit-table tr.group td {
+  font-weight: 600;
 }
 
 .planning-stage-bid-plan-table {
@@ -1137,6 +1305,66 @@
   padding-top: 10px;
 }
 
+.planning-stage-kd-attachment {
+  padding: 6px 12px 12px;
+}
+
+.planning-stage-kd-attachment-title {
+  margin-bottom: 10px;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.planning-stage-kd-attachment-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  color: #667085;
+  font-size: 12px;
+}
+
+.planning-stage-kd-upload-btn {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid #8fb1ff;
+  border-radius: 2px;
+  background: #fff;
+  color: #1f5eff;
+  font-size: 13px;
+}
+
+.planning-stage-kd-upload-area {
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #d9dce3;
+  background:
+    linear-gradient(45deg, rgba(15, 23, 42, 0.03) 25%, transparent 25%, transparent 50%, rgba(15, 23, 42, 0.03) 50%, rgba(15, 23, 42, 0.03) 75%, transparent 75%, transparent)
+      0 0 / 120px 120px,
+    #fff;
+}
+
+.planning-stage-kd-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #667085;
+  font-size: 14px;
+}
+
+.planning-stage-kd-upload-plus {
+  color: #475467;
+  font-size: 34px;
+  line-height: 1;
+}
+
 .planning-stage-kd-field.wide {
   grid-template-columns: 160px minmax(0, 1fr);
 }
@@ -1216,8 +1444,27 @@
 
 .planning-stage-team-table th:nth-child(6),
 .planning-stage-team-table td:nth-child(6) {
+  min-width: 120px;
+}
+
+.planning-stage-team-table th:nth-child(8),
+.planning-stage-team-table td:nth-child(8) {
   min-width: 260px;
   white-space: normal;
+}
+
+.planning-stage-team-table th:nth-child(5),
+.planning-stage-team-table td:nth-child(5),
+.planning-stage-team-table th:nth-child(7),
+.planning-stage-team-table td:nth-child(7) {
+  min-width: 120px;
+  text-align: center;
+}
+
+.planning-stage-team-table th:nth-child(6),
+.planning-stage-team-table td:nth-child(6) {
+  min-width: 140px;
+  text-align: right;
 }
 
 .planning-stage-tracking-table {

@@ -7,7 +7,6 @@ import {
   ClipboardCheckIcon,
   ClipboardListIcon,
   FileTextIcon,
-  FolderOpenIcon,
   LayoutDashboardIcon,
   ListIcon,
   LogOutIcon,
@@ -16,6 +15,7 @@ import {
   SaveIcon,
   SendIcon,
   ShieldCheckIcon,
+  UploadIcon,
   UserIcon,
 } from 'lucide-react';
 import './PlanningStageProjectSpacePage.css';
@@ -28,9 +28,7 @@ type MenuKey =
   | 'tracking'
   | 'bid-planning'
   | 'bid-approval'
-  | 'bid-file-approval'
-  | 'workflow'
-  | 'documents';
+  | 'bid-file-approval';
 
 const projects = [
   {
@@ -65,27 +63,24 @@ const menus: Array<{ key: MenuKey; label: string; icon: React.ElementType }> = [
   { key: 'bid-planning', label: '投标策划', icon: ClipboardListIcon },
   { key: 'bid-approval', label: '投标呈批', icon: ClipboardCheckIcon },
   { key: 'bid-file-approval', label: '投标文件审批', icon: FileTextIcon },
-  { key: 'workflow', label: '审批流程', icon: ClipboardCheckIcon },
-  { key: 'documents', label: '资料文档', icon: FolderOpenIcon },
 ];
 
 const processStages = [
-  { title: '线索录入', state: '前置', status: 'done', desc: '客户需求进入商机管理' },
-  { title: '线索转商机', state: '前置', status: 'done', desc: '满足需求后转为商机跟进' },
   { title: '商机转策划/手工新增', state: '已完成', status: 'done', desc: '商机可转策划立项，也支持无商机新增' },
-  { title: '策划立项审批', state: '已通过', status: 'done', desc: '审批通过后进入策划空间' },
+  { title: '策划立项审批', state: '已通过', status: 'done', desc: '审批通过后进入策划管理' },
   { title: '方案策划', state: '进行中', status: 'doing', desc: '编制方案、工可、预算口径' },
   { title: '策划跟踪', state: '进行中', status: 'doing', desc: '记录客户沟通和推进事项' },
-  { title: '投标管理', state: '待进入', status: 'todo', desc: '投标策划、呈批、文件审批' },
-  { title: '中标确认', state: '待确认', status: 'todo', desc: '中标后允许转合同' },
-  { title: '转合同', state: '未开始', status: 'todo', desc: '进入合同管理台账' },
+  { title: '投标策划', state: '待进入', status: 'todo', desc: '形成投标信息、概算和损益测算' },
+  { title: '投标呈批', state: '待发起', status: 'todo', desc: '完成报价策略和阶段报告审批' },
+  { title: '投标文件审批', state: '待发起', status: 'todo', desc: '完成商务文件和投标文件审批' },
+  { title: '投标结果', state: '待确认', status: 'todo', desc: '记录中标、未中标或后续处理结果' },
 ];
 
 const tableRows: Record<MenuKey, { headers: string[]; rows: string[][] }> = {
   overview: { headers: [], rows: [] },
   opportunity: {
     headers: ['来源类型', '来源商机编号', '来源商机名称', '客户名称', '关联状态'],
-    rows: [['商机转入', 'OPP-2026-001', '龙岗区道路交通安全改善提升咨询服务商机', '深圳市公安局交通警察支队龙岗大队', '已关联当前策划空间']],
+    rows: [['商机转入', 'OPP-2026-001', '龙岗区道路交通安全改善提升咨询服务商机', '深圳市公安局交通警察支队龙岗大队', '已关联当前策划管理']],
   },
   initiation: {
     headers: ['立项单号', '审批事项', '发起人', '当前节点', '审批状态', '准入结果'],
@@ -114,29 +109,13 @@ const tableRows: Record<MenuKey, { headers: string[]; rows: string[][] }> = {
     headers: ['文件审批单号', '文件名称', '版本', '责任人', '审批状态', '归档要求'],
     rows: [['TB-FILE-001', '投标文件内部审批稿', 'V1.0', '吴嘉豪', '未发起', '审批通过后归档']],
   },
-  workflow: {
-    headers: ['流程编号', '流程名称', '所属阶段', '发起人', '当前节点', '审批结论'],
-    rows: [
-      ['WF-PS-001', '策划立项审批', '策划立项', '孙梦韵', '已归档', '通过'],
-      ['WF-PS-002', '方案审批', '方案策划', '孙梦韵', '待提交', '-'],
-      ['WF-TB-001', '投标呈批', '投标管理', '吴嘉豪', '未发起', '-'],
-    ],
-  },
-  documents: {
-    headers: ['文档编号', '文档名称', '资料分类', '版本', '责任人', '状态'],
-    rows: [
-      ['DOC-001', '总体方案框架', '方案资料', 'V0.8', '孙梦韵', '编制中'],
-      ['DOC-002', '预算测算表', '预算资料', 'V0.6', '郭莹', '待复核'],
-      ['DOC-003', '投标策略草案', '投标资料', 'V0.3', '吴嘉豪', '编制中'],
-    ],
-  },
 };
 
 const summary = [
   ['来源方式', '商机转入/无商机新增'],
   ['当前阶段', '方案策划'],
-  ['空间内能力', '方案策划、策划跟踪、投标管理'],
-  ['出口动作', '中标后转合同'],
+  ['空间内能力', '方案策划、策划跟踪、投标策划、投标呈批、投标文件审批'],
+  ['出口动作', '投标结果确认'],
 ];
 
 const opportunityDetailIds: Record<string, string> = {
@@ -145,26 +124,6 @@ const opportunityDetailIds: Record<string, string> = {
   'OPP-2026-003': 'opp-003',
   'OPP-2026-004': 'opp-004',
 };
-
-const gates = [
-  {
-    title: '立项审批闸口',
-    desc: '商机转入或无商机新增后，都需要发起策划立项审批；审批通过后进入策划空间。',
-    tags: ['立项通过', '进入方案策划'],
-  },
-  {
-    title: '投标管理闸口',
-    desc: '方案策划和策划跟踪达到投标条件后，进入投标策划、投标呈批、投标文件审批。',
-    tags: ['方案审批', '投标呈批'],
-  },
-  {
-    title: '合同转入闸口',
-    desc: '投标中标后，策划空间可发起“中标转合同”，进入合同管理。',
-    tags: ['中标确认', '转合同'],
-  },
-];
-
-const workflowSteps = ['发起人提交', '部门负责人审核', '经营负责人审核', '分管领导审批', '归档'];
 
 const PlanningStageProjectSpacePage: React.FC = () => {
   const navigate = useNavigate();
@@ -195,7 +154,8 @@ const PlanningStageProjectSpacePage: React.FC = () => {
     if (activeKey === 'solution') return <Solution project={project} />;
     if (activeKey === 'tracking') return <Tracking project={project} />;
     if (activeKey === 'bid-planning') return <BidPlanning project={project} />;
-    if (activeKey === 'workflow') return <Workflow />;
+    if (activeKey === 'bid-approval') return <BidApproval project={project} />;
+    if (activeKey === 'bid-file-approval') return <BidFileApproval project={project} />;
 
     const data = tableRows[activeKey];
     return (
@@ -211,7 +171,7 @@ const PlanningStageProjectSpacePage: React.FC = () => {
       <aside className="planning-stage-space-sidebar">
         <button className="planning-stage-back" onClick={() => navigate('/planning-stage/projects')}>
           <ArrowLeftIcon className="w-4 h-4" />
-          返回策划空间列表
+          返回策划管理列表
         </button>
         <div className="planning-stage-project-card">
           <strong>{project.name}</strong>
@@ -255,7 +215,7 @@ const Overview: React.FC<{ project: (typeof projects)[number] }> = ({ project })
     </div>
 
     <section className="planning-stage-panel">
-      <div className="planning-stage-panel-title">策划空间全过程</div>
+      <div className="planning-stage-panel-title">策划管理全过程</div>
       <div className="planning-stage-process">
         {processStages.map((stage) => (
           <div key={stage.title} className={`planning-stage-process-item ${stage.status}`}>
@@ -264,6 +224,75 @@ const Overview: React.FC<{ project: (typeof projects)[number] }> = ({ project })
             <p>{stage.desc}</p>
           </div>
         ))}
+      </div>
+    </section>
+
+    <section className="planning-stage-panel planning-stage-dashboard-panel">
+      <div className="planning-stage-panel-title">项目驾驶舱</div>
+      <div className="planning-stage-dashboard">
+        <div className="planning-stage-dashboard-main">
+          <div className="planning-stage-dashboard-metric accent-blue">
+            <span>预计合同额</span>
+            <strong>{project.id === 'ps-003' ? '640.0 万元' : project.id === 'ps-002' ? '520.0 万元' : '30.0 万元'}</strong>
+            <em>当前预算口径已锁定</em>
+          </div>
+          <div className="planning-stage-dashboard-metric accent-green">
+            <span>目标毛利率</span>
+            <strong>{project.id === 'ps-003' ? '30.0%' : '40.0%'}</strong>
+            <em>需持续校验成本测算</em>
+          </div>
+          <div className="planning-stage-dashboard-metric accent-amber">
+            <span>当前阶段</span>
+            <strong>方案策划</strong>
+            <em>方案、跟踪、投标准备并行推进</em>
+          </div>
+        </div>
+
+        <div className="planning-stage-dashboard-side">
+          <div className="planning-stage-dashboard-block">
+            <div className="planning-stage-dashboard-block-title">
+              <span>进度健康</span>
+              <strong>正常推进</strong>
+            </div>
+            <div className="planning-stage-progress-line">
+              <span style={{ width: '58%' }} />
+            </div>
+            <p>方案策划已进入编制阶段，投标节点尚未打开，需在预算口径确认后推进呈批。</p>
+          </div>
+          <div className="planning-stage-dashboard-block">
+            <div className="planning-stage-dashboard-block-title">
+              <span>责任矩阵</span>
+            </div>
+            <div className="planning-stage-owner-list">
+              <span>方案经理 <strong>{project.solutionManager}</strong></span>
+              <span>客户经理 <strong>{project.id === 'ps-003' ? '刘工' : '郭莹'}</strong></span>
+              <span>投标负责人 <strong>{project.id === 'ps-003' ? '吴嘉豪' : '吴嘉豪'}</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div className="planning-stage-dashboard-block planning-stage-dashboard-wide">
+          <div className="planning-stage-dashboard-block-title">
+            <span>风险与待办</span>
+            <strong>3项关注</strong>
+          </div>
+          <div className="planning-stage-task-strip">
+            <span>确认客户预算来源</span>
+            <span>补充采购方式边界</span>
+            <span>完善投标报价测算</span>
+          </div>
+        </div>
+        <div className="planning-stage-dashboard-block planning-stage-dashboard-wide">
+          <div className="planning-stage-dashboard-block-title">
+            <span>下一步动作</span>
+            <strong>方案审批前置</strong>
+          </div>
+          <div className="planning-stage-action-timeline">
+            <span>完成方案内容</span>
+            <span>复核概算与损益</span>
+            <span>发起投标呈批</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -289,22 +318,6 @@ const Overview: React.FC<{ project: (typeof projects)[number] }> = ({ project })
       </div>
     </section>
 
-    <div className="planning-stage-two-column">
-      {gates.map((gate) => (
-        <section key={gate.title} className="planning-stage-panel planning-stage-gate">
-          <div className="planning-stage-panel-title">{gate.title}</div>
-          <div className="planning-stage-gate-body">
-            <strong>{gate.title}</strong>
-            <p>{gate.desc}</p>
-            <div>
-              {gate.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-          </div>
-        </section>
-      ))}
-    </div>
   </>
 );
 
@@ -447,6 +460,24 @@ const Initiation: React.FC<{ project: (typeof projects)[number] }> = ({ project 
           ))}
         </div>
       </KdSection>
+
+      <KdSection title="附件">
+        <div className="planning-stage-kd-attachment">
+          <div className="planning-stage-kd-attachment-toolbar">
+            <button type="button" className="planning-stage-kd-upload-btn">
+              <UploadIcon className="w-4 h-4" />
+              <span>上传文件</span>
+            </button>
+            <span>支持ctrl+v粘贴截图</span>
+          </div>
+          <div className="planning-stage-kd-upload-area">
+            <div className="planning-stage-kd-upload-placeholder">
+              <span className="planning-stage-kd-upload-plus">+</span>
+              <span>点击或拖拽上传</span>
+            </div>
+          </div>
+        </div>
+      </KdSection>
     </>
   );
 };
@@ -492,6 +523,26 @@ const KdSection: React.FC<{
   );
 };
 
+const AttachmentSection: React.FC = () => (
+  <KdSection title="附件">
+    <div className="planning-stage-kd-attachment">
+      <div className="planning-stage-kd-attachment-toolbar">
+        <button type="button" className="planning-stage-kd-upload-btn">
+          <UploadIcon className="w-4 h-4" />
+          <span>上传文件</span>
+        </button>
+        <span>支持ctrl+v粘贴截图</span>
+      </div>
+      <div className="planning-stage-kd-upload-area">
+        <div className="planning-stage-kd-upload-placeholder">
+          <span className="planning-stage-kd-upload-plus">+</span>
+          <span>点击或拖拽上传</span>
+        </div>
+      </div>
+    </div>
+  </KdSection>
+);
+
 const Solution: React.FC<{ project: (typeof projects)[number] }> = ({ project }) => {
   const navigate = useNavigate();
   const customerManager = project.id === 'ps-003' ? '陈杰' : '郭莹';
@@ -524,11 +575,11 @@ const Solution: React.FC<{ project: (typeof projects)[number] }> = ({ project })
   ];
 
   const teamRows = [
-    ['1', '客户经理', customerManager, '经营策划部', '负责客户关系、需求确认、商务推进', '主要成员'],
-    ['2', '解决方案经理', solutionManager, '经营策划部', '负责总体方案、技术路线、匡算统筹', '主要成员'],
-    ['3', '交付经理', deliveryManager, '交付中心', '负责交付边界、实施计划、资源评估', '主要成员'],
-    ['4', '团队成员', '李玮', '经营策划部', '协助报价口径、合同条件、投标输入', '参与成员'],
-    ['5', '团队成员', '吴嘉豪', '工程数字设计院', '负责方案质量复核和成果一致性检查', '参与成员'],
+    ['1', '客户经理', customerManager, '经营策划部', '12%', '36,000.00', '10%', '负责客户关系、需求确认、商务推进', '主要成员'],
+    ['2', '解决方案经理', solutionManager, '经营策划部', '28%', '84,000.00', '26%', '负责总体方案、技术路线、匡算统筹', '主要成员'],
+    ['3', '交付经理', deliveryManager, '交付中心', '20%', '60,000.00', '22%', '负责交付边界、实施计划、资源评估', '主要成员'],
+    ['4', '团队成员', '李玮', '经营策划部', '18%', '54,000.00', '16%', '协助报价口径、合同条件、投标输入', '参与成员'],
+    ['5', '团队成员', '吴嘉豪', '工程数字设计院', '22%', '66,000.00', '26%', '负责方案质量复核和成果一致性检查', '参与成员'],
   ];
 
   const longFields = [
@@ -631,7 +682,7 @@ const Solution: React.FC<{ project: (typeof projects)[number] }> = ({ project })
       </KdSection>
 
       <KdSection
-        title="团队与铁三角"
+        title="项目主要人员"
         actions={
           <>
             <button className="planning-stage-btn">新增成员</button>
@@ -647,6 +698,9 @@ const Solution: React.FC<{ project: (typeof projects)[number] }> = ({ project })
                 <th>团队角色</th>
                 <th>人员</th>
                 <th>所属团队/部门</th>
+                <th>产值切分比例%</th>
+                <th>金额</th>
+                <th>成本分配比例%</th>
                 <th>职责说明</th>
                 <th>成员状态</th>
               </tr>
@@ -659,6 +713,14 @@ const Solution: React.FC<{ project: (typeof projects)[number] }> = ({ project })
                   ))}
                 </tr>
               ))}
+              <tr className="planning-stage-total-row">
+                <td colSpan={4}>合计</td>
+                <td>100%</td>
+                <td>300,000.00</td>
+                <td>100%</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -694,6 +756,24 @@ const Solution: React.FC<{ project: (typeof projects)[number] }> = ({ project })
           {longFields.map((field) => (
             <FormDisplay key={field.label} {...field} wide />
           ))}
+        </div>
+      </KdSection>
+
+      <KdSection title="附件">
+        <div className="planning-stage-kd-attachment">
+          <div className="planning-stage-kd-attachment-toolbar">
+            <button type="button" className="planning-stage-kd-upload-btn">
+              <UploadIcon className="w-4 h-4" />
+              <span>上传文件</span>
+            </button>
+            <span>支持ctrl+v粘贴截图</span>
+          </div>
+          <div className="planning-stage-kd-upload-area">
+            <div className="planning-stage-kd-upload-placeholder">
+              <span className="planning-stage-kd-upload-plus">+</span>
+              <span>点击或拖拽上传</span>
+            </div>
+          </div>
         </div>
       </KdSection>
     </>
@@ -839,13 +919,159 @@ const Tracking: React.FC<{ project: (typeof projects)[number] }> = ({ project })
           </table>
         </div>
       </KdSection>
+
+      <AttachmentSection />
+    </>
+  );
+};
+
+const BidApproval: React.FC<{ project: (typeof projects)[number] }> = ({ project }) => {
+  const navigate = useNavigate();
+  const expectedAmount = project.id === 'ps-003' ? '640.0 万元' : '30.0 万元';
+  const toolbarActions: Array<{
+    label: string;
+    icon: React.ElementType;
+    onClick?: () => void;
+    subActions?: Array<{ label: string; onClick?: () => void }>;
+  }> = [
+    { label: '保存', icon: SaveIcon },
+    { label: '提交', icon: SendIcon, subActions: [{ label: '撤销提交' }] },
+    { label: '审核', icon: ShieldCheckIcon, subActions: [{ label: '反审核' }] },
+    { label: '刷新', icon: RefreshCwIcon, onClick: () => window.location.reload() },
+    { label: '列表', icon: ListIcon, onClick: () => navigate('/planning-stage/projects') },
+    { label: '退出', icon: LogOutIcon, onClick: () => navigate('/planning-stage/projects') },
+  ];
+
+  return (
+    <>
+      <div className="planning-stage-kd-toolbar" aria-label="投标呈批操作">
+        {toolbarActions.map((action) => {
+          const Icon = action.icon;
+          const hasSubActions = Boolean(action.subActions?.length);
+          return (
+            <div key={action.label} className={`planning-stage-kd-toolbar-item ${hasSubActions ? 'has-menu' : ''}`}>
+              <button type="button" className="planning-stage-kd-toolbar-btn" onClick={action.onClick}>
+                <Icon className="w-4 h-4" />
+                <span>{action.label}</span>
+              </button>
+              {hasSubActions && (
+                <>
+                  <button type="button" className="planning-stage-kd-toolbar-caret" aria-label={`${action.label}更多操作`}>
+                    <ChevronDownIcon className="w-3 h-3" />
+                  </button>
+                  <div className="planning-stage-kd-toolbar-menu">
+                    {action.subActions?.map((subAction) => (
+                      <button key={subAction.label} type="button" onClick={subAction.onClick}>
+                        {subAction.label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <BidFormSection title="阶段完成报告">
+        <BidFormGrid>
+          <BidFormField label="标题" value="" required variant="input" wide />
+          <BidFormField label="流水号" value="" />
+          <BidFormField label="状态" value="未发起" />
+          <BidFormField label="所属项目" value={project.name} required variant="person" />
+          <BidFormField label="策划负责人" value={project.solutionManager === '待分配' ? '孙梦韵' : project.solutionManager} />
+          <BidFormField label="投标项目名称" value={`${project.name}投标信息`} variant="select" />
+          <BidFormField label="预计项目销售毛利率（%）" value={project.id === 'ps-003' ? '0.0' : '60%'} />
+          <BidFormField label="项目等级" value={project.id === 'ps-003' ? '-' : 'B类'} />
+          <BidFormField label="我方合同金额(元)" value={expectedAmount} />
+          <BidFormField label="合同是否涉及子公司" value="否" variant="select" />
+          <BidFormField label="里程碑名称" value="投标呈批" />
+          <BidFormField label="上一里程碑完成日期" value="2026-04-30" />
+          <BidFormField label="里程碑计划完成日期" value="2026-05-20" />
+          <BidFormField label="实际完成日期" value="当前时间" required variant="date" />
+          <BidFormField label="备注" value="" variant="editor" wide />
+        </BidFormGrid>
+      </BidFormSection>
+
+      <AttachmentSection />
+    </>
+  );
+};
+
+const BidFileApproval: React.FC<{ project: (typeof projects)[number] }> = ({ project }) => {
+  const navigate = useNavigate();
+  const toolbarActions: Array<{
+    label: string;
+    icon: React.ElementType;
+    onClick?: () => void;
+    subActions?: Array<{ label: string; onClick?: () => void }>;
+  }> = [
+    { label: '保存', icon: SaveIcon },
+    { label: '提交', icon: SendIcon, subActions: [{ label: '撤销提交' }] },
+    { label: '审核', icon: ShieldCheckIcon, subActions: [{ label: '反审核' }] },
+    { label: '刷新', icon: RefreshCwIcon, onClick: () => window.location.reload() },
+    { label: '列表', icon: ListIcon, onClick: () => navigate('/planning-stage/projects') },
+    { label: '退出', icon: LogOutIcon, onClick: () => navigate('/planning-stage/projects') },
+  ];
+
+  return (
+    <>
+      <div className="planning-stage-kd-toolbar" aria-label="投标文件审批操作">
+        {toolbarActions.map((action) => {
+          const Icon = action.icon;
+          const hasSubActions = Boolean(action.subActions?.length);
+          return (
+            <div key={action.label} className={`planning-stage-kd-toolbar-item ${hasSubActions ? 'has-menu' : ''}`}>
+              <button type="button" className="planning-stage-kd-toolbar-btn" onClick={action.onClick}>
+                <Icon className="w-4 h-4" />
+                <span>{action.label}</span>
+              </button>
+              {hasSubActions && (
+                <>
+                  <button type="button" className="planning-stage-kd-toolbar-caret" aria-label={`${action.label}更多操作`}>
+                    <ChevronDownIcon className="w-3 h-3" />
+                  </button>
+                  <div className="planning-stage-kd-toolbar-menu">
+                    {action.subActions?.map((subAction) => (
+                      <button key={subAction.label} type="button" onClick={subAction.onClick}>
+                        {subAction.label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <BidFormSection title="投标文件审批">
+        <BidFormGrid>
+          <BidFormField label="标题" value="" required variant="input" />
+          <BidFormField label="流水号" value="" />
+          <BidFormField label="项目名称" value={project.name} required variant="person" wide />
+          <BidFormField label="策划负责人" value={project.solutionManager === '待分配' ? '孙梦韵' : project.solutionManager} />
+          <BidFormField label="其它" value="" />
+          <BidFormField label="报价上限（元）" value="" />
+          <BidFormField label="投标报价（元）" value="" />
+          <BidFormField label="交付人（授权代表）" value="吴嘉豪" />
+          <BidFormField label="商务文件审核人" value="待确认" />
+          <BidFormField label="项目等级" value={project.id === 'ps-003' ? '-' : 'B类'} />
+          <BidFormField label="当前里程碑" value="投标文件审批" />
+          <BidFormField label="商务文件审核意见" value="" required variant="editor" wide />
+          <BidFormField label="主办部门意见" value="" variant="editor" wide />
+          <BidFormField label="内容" value="请输入内容" variant="editor" editorToolbar wide />
+        </BidFormGrid>
+      </BidFormSection>
+
+      <AttachmentSection />
     </>
   );
 };
 
 const BidPlanning: React.FC<{ project: (typeof projects)[number] }> = ({ project }) => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'basic' | 'estimate'>('basic');
+  const [activeTab, setActiveTab] = useState<'basic' | 'estimate' | 'profit'>('basic');
   const [personPlanRows, setPersonPlanRows] = useState(1);
   const [purchasePlanRows, setPurchasePlanRows] = useState(1);
   const [estimateSectionOpen, setEstimateSectionOpen] = useState({
@@ -899,6 +1125,23 @@ const BidPlanning: React.FC<{ project: (typeof projects)[number] }> = ({ project
     { code: '十一', item: '预计项目毛利', amount: '', guide: '公式：预计合同额（下浮后）- 策划立项成本 - 生产交付成本 - 项目费用 - 风险准备金。' },
     { code: '十二', item: '预计项目毛利率', amount: '', guide: '公式：预计项目毛利 / 预计合同额（下浮后）。' },
     { code: '十三', item: '预计项目利润', amount: '', guide: '按项目税费、管理费用及利润口径综合测算。' },
+  ];
+  const profitRows = [
+    ['1', '项目收入/收款'],
+    ['2', '项目成本'],
+    ['2.1', '内部公摊成本'],
+    ['2.2', '生产项目成本'],
+    ['2.2.1', '人力'],
+    ['2.2.2', '采购'],
+    ['2.2.3', '费用'],
+    ['2.3', '策划项目成本'],
+    ['2.3.1', '人力'],
+    ['2.3.2', '采购'],
+    ['2.3.3', '费用'],
+    ['2.4', '税金及附加'],
+    ['3', '项目毛利'],
+    ['4', '项目毛利率(%)'],
+    ['5', '毛利率考核要求(%)'],
   ];
   const purchaseCategoryOptions = [
     '设备及材料采购',
@@ -973,6 +1216,15 @@ const BidPlanning: React.FC<{ project: (typeof projects)[number] }> = ({ project
         >
           投标概算
         </button>
+        <button
+          type="button"
+          className={activeTab === 'profit' ? 'active' : ''}
+          role="tab"
+          aria-selected={activeTab === 'profit'}
+          onClick={() => setActiveTab('profit')}
+        >
+          损益表
+        </button>
       </div>
 
       {activeTab === 'basic' ? (
@@ -1030,11 +1282,9 @@ const BidPlanning: React.FC<{ project: (typeof projects)[number] }> = ({ project
             </BidFormGrid>
           </BidFormSection>
 
-          <BidFormSection title="其他信息">
-            <BidFormField label="投标内容说明" value="请输入内容" variant="editor" wide />
-          </BidFormSection>
+          <AttachmentSection />
         </>
-      ) : (
+      ) : activeTab === 'estimate' ? (
         <>
           <BidEstimateSection
             title="投标策划概算"
@@ -1181,6 +1431,39 @@ const BidPlanning: React.FC<{ project: (typeof projects)[number] }> = ({ project
             </div>
           </BidEstimateSection>
         </>
+      ) : (
+        <BidEstimateSection title="损益表">
+          <table className="planning-stage-bid-estimate-table planning-stage-bid-profit-table">
+            <thead>
+              <tr>
+                <th rowSpan={2}>序号</th>
+                <th rowSpan={2}>成本科目</th>
+                <th rowSpan={2}>概算</th>
+                <th colSpan={2}>权责发生制(不含税)</th>
+                <th colSpan={2}>收付实现制(含税)</th>
+              </tr>
+              <tr>
+                <th>项目预算</th>
+                <th>项目核算</th>
+                <th>项目预算</th>
+                <th>项目核算</th>
+              </tr>
+            </thead>
+            <tbody>
+              {profitRows.map(([code, item]) => (
+                <tr key={`${code}-${item}`} className={code.length === 1 ? 'group' : ''}>
+                  <td>{code}</td>
+                  <td>{item}</td>
+                  <td className="amount" />
+                  <td className="amount" />
+                  <td className="amount" />
+                  <td className="amount" />
+                  <td className="amount" />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </BidEstimateSection>
       )}
     </>
   );
@@ -1244,7 +1527,8 @@ const BidFormField: React.FC<{
   variant?: 'text' | 'input' | 'select' | 'date' | 'radio' | 'person' | 'editor' | 'link';
   options?: string[];
   wide?: boolean;
-}> = ({ label, value, required, variant = 'text', options = [], wide }) => {
+  editorToolbar?: boolean;
+}> = ({ label, value, required, variant = 'text', options = [], wide, editorToolbar }) => {
   const renderValue = () => {
     if (variant === 'select') {
       return (
@@ -1285,17 +1569,19 @@ const BidFormField: React.FC<{
     if (variant === 'editor') {
       return (
         <div className="planning-stage-bid-editor">
-          <div className="planning-stage-bid-editor-toolbar">
-            <span>段落</span>
-            <strong>B</strong>
-            <em>I</em>
-            <u>U</u>
-            <span>链接</span>
-            <span>列表</span>
-            <span>图片</span>
-            <span>表格</span>
-            <span>源代码</span>
-          </div>
+          {editorToolbar && (
+            <div className="planning-stage-bid-editor-toolbar">
+              <span>段落</span>
+              <strong>B</strong>
+              <em>I</em>
+              <u>U</u>
+              <span>链接</span>
+              <span>列表</span>
+              <span>图片</span>
+              <span>表格</span>
+              <span>源代码</span>
+            </div>
+          )}
           <div className="planning-stage-bid-editor-body">{value}</div>
         </div>
       );
@@ -1310,25 +1596,6 @@ const BidFormField: React.FC<{
     </div>
   );
 };
-
-const Workflow: React.FC = () => (
-  <>
-    <section className="planning-stage-panel">
-      <div className="planning-stage-panel-title">审批流节点</div>
-      <div className="planning-stage-workflow-line">
-        {workflowSteps.map((step, index) => (
-          <span key={step} className={index < 2 ? 'done' : ''}>
-            {step}
-          </span>
-        ))}
-      </div>
-    </section>
-    <section className="planning-stage-panel">
-      <div className="planning-stage-panel-title">审批流程台账</div>
-      <SimpleTable headers={tableRows.workflow.headers} rows={tableRows.workflow.rows} />
-    </section>
-  </>
-);
 
 const SimpleTable: React.FC<{ headers: string[]; rows: string[][] }> = ({ headers, rows }) => (
   <table className="planning-stage-space-table">

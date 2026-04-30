@@ -500,6 +500,213 @@
   font-weight: 500;
 }
 
+.planning-stage-contract-detail {
+  margin-top: 12px;
+  border: 1px solid #d9dfe8;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.planning-stage-contract-detail .planning-stage-detail-head {
+  min-height: 38px;
+  border-bottom: 1px solid #edf0f5;
+  background: #fff;
+}
+
+.planning-stage-contract-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+  padding: 10px 12px 12px;
+}
+
+.planning-stage-contract-field {
+  min-height: 36px;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.planning-stage-contract-field span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+  background: #f5f5f5;
+  color: #667085;
+  font-size: 13px;
+  text-align: right;
+  border-bottom: 1px solid #d9dce3;
+}
+
+.planning-stage-contract-field span.required::before {
+  content: "*";
+  margin-right: 4px;
+  color: #ef4444;
+}
+
+.planning-stage-contract-field strong {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 10px;
+  border-bottom: 1px solid #d9dce3;
+  background: #fff;
+  color: #101828;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.planning-stage-contract-field-wide {
+  grid-column: 1 / -1;
+}
+
+.planning-stage-contract-textarea {
+  grid-template-columns: 160px minmax(0, 1fr);
+  min-height: 96px;
+}
+
+.planning-stage-contract-textarea.compact {
+  min-height: 78px;
+}
+
+.planning-stage-contract-textarea span,
+.planning-stage-contract-textarea strong {
+  align-items: center;
+}
+
+.planning-stage-contract-textarea strong {
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid #d9dce3;
+  line-height: 1.8;
+}
+
+.planning-stage-contract-table-wrap {
+  padding: 0 14px 14px;
+  overflow-x: auto;
+}
+
+.planning-stage-contract-table {
+  min-width: 920px;
+}
+
+.planning-stage-contract-payment-table {
+  min-width: 1380px;
+}
+
+.planning-stage-contract-payment-detail .planning-stage-contract-table-wrap {
+  padding-top: 10px;
+}
+
+.planning-stage-contract-table th {
+  height: 34px;
+  background: #f3f4f6;
+  color: #1f2937;
+  font-weight: 500;
+  text-align: center;
+}
+
+.planning-stage-contract-table td {
+  height: 34px;
+  background: #fff;
+  text-align: center;
+}
+
+.planning-stage-contract-table td:nth-child(2) {
+  text-align: left;
+}
+
+.planning-stage-contract-table th .required::before {
+  content: "*";
+  margin-right: 4px;
+  color: #ef4444;
+}
+
+.planning-stage-contract-link-cell {
+  color: #0f62fe;
+  font-weight: 500;
+}
+
+.planning-stage-contract-payment-table tbody tr:nth-child(3) td {
+  background: #eaf6fd;
+}
+
+.planning-stage-contract-total-row td {
+  background: #fafbfc;
+  font-weight: 700;
+}
+
+.planning-stage-empty-cell {
+  color: #667085;
+  text-align: left !important;
+}
+
+.planning-stage-contract-head-tabs {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
+  border: 1px solid #d9dfe8;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+
+.planning-stage-contract-head-tabs button {
+  min-width: 88px;
+  height: 30px;
+  border: 0;
+  border-right: 1px solid #d9dfe8;
+  background: #fff;
+  color: #344054;
+  cursor: pointer;
+}
+
+.planning-stage-contract-head-tabs button:last-child {
+  border-right: 0;
+}
+
+.planning-stage-contract-head-tabs button.active {
+  background: #eaf3ff;
+  color: #0f62fe;
+  font-weight: 600;
+}
+
+.planning-stage-contract-attachment {
+  padding: 8px 14px 16px;
+}
+
+.planning-stage-contract-attachment-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  color: #667085;
+  font-size: 12px;
+}
+
+.planning-stage-contract-upload-area {
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed #d9dce3;
+  background:
+    linear-gradient(45deg, rgba(15, 23, 42, 0.03) 25%, transparent 25%, transparent 50%, rgba(15, 23, 42, 0.03) 50%, rgba(15, 23, 42, 0.03) 75%, transparent 75%, transparent)
+      0 0 / 120px 120px,
+    #fff;
+  color: #667085;
+}
+
+.planning-stage-contract-upload-area strong {
+  color: #475467;
+  font-size: 32px;
+  line-height: 1;
+}
+
 .planning-stage-detail-grid input {
   width: 100%;
   height: 32px;

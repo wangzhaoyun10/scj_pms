@@ -70,7 +70,7 @@ const PlanningStageProjectListPage: React.FC = () => {
     <div className="planning-stage-list-page">
       <div className="planning-stage-page-title">
         <div>
-          <h1>策划空间</h1>
+          <h1>策划管理</h1>
         </div>
       </div>
 

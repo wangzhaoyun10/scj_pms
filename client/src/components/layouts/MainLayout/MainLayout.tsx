@@ -36,12 +36,12 @@ const planningSubNavItems: SubNavItem[] = [
   {
     path: '/planning-stage/opportunities',
     label: '商机管理',
-    children: [{ path: '/planning-stage/opportunities', label: '线索/商机列表' }],
+    children: [{ path: '/planning-stage/opportunities', label: '线索/商机' }],
   },
   {
     path: '/planning-stage/projects',
-    label: '策划空间',
-    children: [{ path: '/planning-stage/projects', label: '策划空间列表' }],
+    label: '策划管理',
+    children: [{ path: '/planning-stage/projects', label: '策划空间' }],
   },
   {
     path: '/planning-stage/contracts',

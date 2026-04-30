@@ -171,13 +171,14 @@ function App() {
           <Route path="/planning-stage/tracking" element={<PlanningStageSimpleListPage type="tracking" />} />
           <Route path="/planning-stage/bidding" element={<PlanningStageSimpleListPage type="bidding" />} />
           <Route path="/planning-stage/contracts" element={<PlanningStageSimpleListPage type="contracts" />} />
+          <Route path="/planning-stage/contracts/:id" element={<PlanningStageSimpleListPage type="contracts" />} />
 
           {/* 绛栧垝绠＄悊 - 椤圭洰鍒楄〃 */}
           <Route path="/planning" element={
             <ModuleEmptyPage
               moduleName="绛栧垝绠＄悊"
               menuItems={[
-                { path: '/planning/opportunity', label: '线索/商机列表', icon: BriefcaseIcon },
+                { path: '/planning/opportunity', label: '线索/商机', icon: BriefcaseIcon },
                 { path: '/planning/projects', label: '策划项目列表', icon: BriefcaseIcon },
                 { path: '/bidding/projects', label: '投标管理', icon: FileTextIcon },
                 { path: '/planning/contracts/ledger', label: '合同管理', icon: FileTextIcon },
